@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Final Eight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital@1&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1B27;--bg-card:#111E2B;--bg-mid:#152232;--bg-light:#1A2D3E;--orange:#E8611A;--white:#FFFFFF;--offwhite:#D8E0E8;--gray:#7A8A99;--gray-dim:#3A4A5A;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.05);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit}ul{list-style:none}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);height:50px;display:flex;align-items:center;padding:0 24px;}
+.nav-logo{display:flex;align-items:center;gap:8px;margin-right:auto;flex-shrink:0;}
+.nav-logo svg{width:28px;height:34px;flex-shrink:0}
+.nav-logo-wordmark{display:flex;flex-direction:column;line-height:1;}
+.nav-logo-wordmark .the{font-size:7px;font-weight:700;letter-spacing:3px;text-transform:uppercase;}
+.nav-logo-wordmark .final{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;line-height:1;}
+.nav-logo-wordmark .eight{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--orange);line-height:1;}
+.nav-links{display:flex;align-items:center;gap:24px;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--offwhite);opacity:0.75;transition:opacity 0.15s;}
+.nav-links a:hover{opacity:1}
+.nav-live{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+.live-text{display:flex;flex-direction:column;line-height:1;}
+.live-text .ln{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);}
+.live-text .lsub{font-size:8px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-top:1px;}
+
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  min-height:520px;
+  display:flex;align-items:center;
+}
+
+/* ── Carousel backgrounds ── */
+.hero-carousel{
+  position:absolute;inset:0;z-index:0;
+}
+.hero-slide{
+  position:absolute;inset:0;
+  opacity:0;
+  transition:opacity 1.2s ease-in-out;
+  background-size:cover;
+  background-position:center;
+}
+.hero-slide.active{opacity:1;}
+.hero-slide::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(
+    105deg,
+    rgba(13,27,39,0.92) 0%,
+    rgba(13,27,39,0.75) 40%,
+    rgba(13,27,39,0.35) 70%,
+    rgba(13,27,39,0.15) 100%
+  );
+}
+/* Slide 1 — trophy + ball photo */
+.slide-trophy{background-image:url('wc_trophy_ball.png');background-position:right center;}
+/* Slide 2 — mascots */
+.slide-mascots{background-image:url('wc_mascots_new.png');background-position:center top;}
+/* Slide 3 — WC emblem */
+.slide-emblem{background-image:url('2026_FIFA_World_Cup_emblem_svg.webp');background-position:center;background-color:#000;background-size:contain;background-repeat:no-repeat;}
+/* Slide 4 — Twitter video embed */
+.slide-video{background:#000;}
+
+/* ── Carousel dots ── */
+.carousel-dots{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:10;
+}
+.cdot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,0.35);border:none;cursor:pointer;
+  transition:all 0.2s;padding:0;
+}
+.cdot.active{background:var(--orange);width:20px;border-radius:3px;}
+
+/* ── Carousel nav arrows ── */
+.carousel-prev,.carousel-next{
+  position:absolute;top:50%;transform:translateY(-50%);
+  z-index:10;background:rgba(13,27,39,0.5);border:1px solid rgba(255,255,255,0.15);
+  color:var(--offwhite);width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:14px;transition:all 0.15s;
+  opacity:0;
+}
+.hero:hover .carousel-prev,.hero:hover .carousel-next{opacity:1;}
+.carousel-prev{left:16px;}
+.carousel-next{right:16px;}
+.carousel-prev:hover,.carousel-next:hover{background:rgba(232,97,26,0.7);border-color:var(--orange);}
+
+/* ── Slide label ── */
+.slide-label{
+  position:absolute;top:16px;right:16px;z-index:10;
+  font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);
+  background:rgba(13,27,39,0.5);
+  padding:4px 10px;
+}
+
+/* ── Hero content layer ── */
+.hero-content{
+  position:relative;z-index:5;
+  width:100%;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 400px;
+  gap:24px;
+  align-items:center;
+  padding:48px 24px;
+}
+
+/* ── Video slide iframe container ── */
+.hero-video-wrap{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-video-wrap iframe{
+  width:100%;height:100%;
+  border:none;
+  pointer-events:none;
+}
+.hero-video-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(105deg,rgba(13,27,39,0.85) 0%,rgba(13,27,39,0.6) 40%,transparent 100%);
+  z-index:2;
+  pointer-events:none;
+}
+.slide-video-link{
+  position:absolute;bottom:16px;right:56px;z-index:10;
+  font-size:10px;font-weight:600;letter-spacing:1px;
+  color:var(--orange);background:rgba(13,27,39,0.7);
+  padding:5px 12px;border:1px solid rgba(232,97,26,0.4);
+  text-decoration:none;transition:all 0.15s;
+}
+.slide-video-link:hover{background:var(--orange);color:white;}
+
+.hero-eyebrow{font-family:'Libre Baskerville',serif;font-style:italic;font-size:16px;color:rgba(255,255,255,0.6);margin-bottom:10px;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:80px;line-height:0.88;letter-spacing:1px;margin-bottom:18px;text-shadow:0 2px 20px rgba(0,0,0,0.5);}
+.t-white{color:var(--white)}.t-orange{color:var(--orange)}
+.hero-desc{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.75;max-width:360px;margin-bottom:28px;}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-fill{background:var(--orange);color:var(--white);font-size:12px;font-weight:600;padding:11px 20px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background 0.15s;}
+.btn-fill:hover{background:#c94e0e}
+.btn-outline{background:rgba(13,27,39,0.6);color:var(--offwhite);font-size:12px;font-weight:500;padding:10px 20px;border:1px solid rgba(255,255,255,0.3);cursor:pointer;transition:all 0.15s;backdrop-filter:blur(4px);}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange);}
+
+/* HERO WIDGET */
+.widget{background:var(--bg-card);border:1px solid var(--border);overflow:hidden;width:100%;}
+.widget-head{background:var(--bg-light);padding:8px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.w-live-pill{color:var(--white);font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:2px 6px;display:flex;align-items:center;gap:4px;flex-shrink:0;}
+.w-live-pill.wc{background:#006341}
+.w-live-pill.live{background:var(--orange)}
+.w-live-pill.live::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--white);animation:pulse 1.5s ease-in-out infinite;}
+.w-live-pill.next{background:var(--gray-dim)}
+.w-title{font-size:11px;font-weight:600;color:var(--offwhite);}
+.w-date{font-size:10px;color:var(--gray);margin-left:auto;white-space:nowrap;}
+.widget-foot{padding:7px 12px;display:flex;align-items:center;gap:8px;border-top:1px solid var(--border);background:var(--bg-light);}
+.tonight-badge{color:var(--white);font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;flex-shrink:0;}
+.badge-live{background:var(--orange)}
+.badge-next{background:#006341}
+.badge-result{background:var(--gray-dim)}
+.tonight-text{font-size:10px;color:var(--gray)}
+
+/* WC WIDGET BODY STYLES */
+.wc-live-match{padding:16px;}
+.wc-live-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.wc-live-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:5px;}
+.wc-live-label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 1.5s ease-in-out infinite;}
+.wc-minute{font-size:10px;color:var(--gray);font-family:'Courier Prime',monospace;}
+.wc-scoreline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.wc-team{flex:1;text-align:center;}
+.wc-team-name{font-size:13px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.wc-team-flag{font-size:24px;line-height:1;}
+.wc-score{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--orange);line-height:1;padding:0 8px;min-width:60px;text-align:center;}
+.wc-group-label{font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);text-align:center;}
+.wc-events{padding:0 16px 12px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--border2);padding-top:10px;margin-top:4px;}
+.wc-event{font-size:11px;color:var(--gray);display:flex;align-items:center;gap:6px;}
+.wc-event .ev-min{font-family:'Courier Prime',monospace;font-size:9px;color:var(--orange);width:28px;flex-shrink:0;}
+.wc-event .ev-type{font-size:9px;padding:1px 5px;border-radius:1px;flex-shrink:0;}
+.ev-goal{background:rgba(232,97,26,0.2);color:var(--orange);}
+.ev-card{background:rgba(255,200,0,0.15);color:#FFD700;}
+.ev-red{background:rgba(220,50,50,0.2);color:#FF6B6B;}
+
+/* NEXT FIXTURE */
+.wc-next{padding:14px 16px;}
+.wc-next-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:10px;}
+.wc-next-match{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.wc-next-team{flex:1;text-align:center;}
+.wc-next-flag{font-size:20px;margin-bottom:4px;}
+.wc-next-name{font-size:12px;font-weight:600;color:var(--white);}
+.wc-next-vs{font-size:11px;color:var(--gray-dim);font-weight:700;padding:0 8px;}
+.wc-next-time{font-size:10px;color:var(--gray);text-align:center;font-family:'Courier Prime',monospace;}
+.wc-next-venue{font-size:9px;color:var(--gray-dim);text-align:center;margin-top:2px;}
+
+/* GROUP TABLE in widget */
+.wc-group{padding:0 0 0 0;}
+.wc-group-header{padding:6px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border2);}
+.wc-group-name{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);}
+.wc-gtable{width:100%;border-collapse:collapse;}
+.wc-gtable th{font-size:8px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gray-dim);padding:5px 10px;text-align:right;}
+.wc-gtable th:first-child{text-align:left;}
+.wc-gtable td{font-size:11px;padding:5px 10px;text-align:right;color:var(--offwhite);border-top:1px solid var(--border2);}
+.wc-gtable td:first-child{text-align:left;display:flex;align-items:center;gap:5px;}
+.wc-pos{font-size:9px;color:var(--gray-dim);width:12px;}
+.wc-pts{color:var(--orange);font-weight:700;}
+.wc-qual{background:rgba(0,99,65,0.3);}
+
+/* GROUP TABS */
+.widget-tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);scrollbar-width:none;}
+.widget-tabs::-webkit-scrollbar{display:none;}
+.wtab{flex-shrink:0;padding:6px 10px;font-size:10px;font-weight:600;color:var(--gray);cursor:pointer;border-bottom:2px solid transparent;transition:color 0.15s,border-color 0.15s;white-space:nowrap;}
+.wtab.active{color:var(--orange);border-bottom-color:var(--orange)}
+
+/* FEATURED */
+.featured{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);}
+.feat-img{position:relative;overflow:hidden;background:#000;}
+.feat-img-inner{width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;position:relative;min-height:300px;}
+.feat-img-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(13,27,39,0.85));padding:20px 16px 12px;font-size:10px;letter-spacing:0.5px;color:rgba(255,255,255,0.6);text-transform:uppercase;}
+.feat-content{background:var(--bg-card);padding:28px 36px;display:flex;flex-direction:column;justify-content:center;}
+.feat-tag{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);margin-bottom:14px;}
+.feat-headline{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1.0;color:var(--white);margin-bottom:14px;}
+.feat-body{font-size:13px;line-height:1.75;color:var(--gray);margin-bottom:20px;max-width:340px;}
+.feat-link{font-size:12px;font-weight:500;color:var(--orange);text-decoration:underline;text-decoration-color:rgba(232,97,26,0.5);text-underline-offset:3px;}
+.feat-link:hover{text-decoration-color:var(--orange)}
+/* live match in featured */
+.feat-live-score{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:12px;background:var(--bg-mid);border-left:3px solid var(--orange);}
+.feat-ls-team{flex:1;}
+.feat-ls-name{font-size:11px;font-weight:600;color:var(--offwhite);}
+.feat-ls-score{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--orange);padding:0 8px;}
+
+/* WIP */
+.wip-section{padding:48px 24px;border-top:1px solid var(--border);}
+.sec-eyebrow{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:14px;}
+.sec-eyebrow::before{content:'——';letter-spacing:-3px;opacity:0.7;}
+.sec-headline{font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:0.95;max-width:580px;margin-bottom:32px;}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);}
+.event-card{background:var(--bg-card);padding:16px 18px 14px;display:flex;flex-direction:column;gap:6px;}
+.ec-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;}
+.ec-league{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);}
+.ec-badge{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:2px 7px;}
+.b-live{background:var(--orange);color:var(--white)}
+.b-off{background:var(--gray-dim);color:var(--white)}
+.b-next{background:#0A2E1A;color:#3DCC74;border:1px solid #1A5A30}
+.b-result{background:#1A2D3E;color:var(--offwhite)}
+.ec-type{font-size:12px;font-weight:600;color:var(--offwhite);}
+.ec-desc{font-size:11px;color:var(--gray);line-height:1.55;}
+.ec-score{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--orange);letter-spacing:1px;margin:4px 0;}
+.ec-foot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;margin-top:auto;border-top:1px solid var(--border2);}
+.ec-link{font-size:11px;font-weight:500;color:var(--offwhite);opacity:0.65;transition:opacity 0.15s,color 0.15s;}
+.ec-link:hover{opacity:1;color:var(--orange)}
+.ec-date{font-family:'Courier Prime',monospace;font-size:10px;color:var(--gray-dim);}
+
+/* LEDGER */
+.ledger{background:var(--bg-mid);border-top:1px solid var(--border);border-bottom:1px solid var(--border);height:36px;display:flex;align-items:center;overflow:hidden;}
+.ledger-pill{background:var(--orange);color:var(--white);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:0 14px;height:100%;display:flex;align-items:center;flex-shrink:0;}
+.ticker-overflow{overflow:hidden;flex:1}
+.ticker-inner{display:flex;white-space:nowrap;animation:tick 30s linear infinite;}
+.tick-item{font-family:'Courier Prime',monospace;font-size:11px;color:var(--offwhite);padding:0 24px;height:36px;display:flex;align-items:center;gap:8px;border-right:1px solid var(--border);flex-shrink:0;}
+.tick-label{color:var(--orange);font-weight:700;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* EPISODES */
+.booth-section{padding:48px 24px;border-top:1px solid var(--border);}
+.booth-headline{font-family:'Courier Prime',monospace;font-size:42px;font-weight:700;line-height:1.1;max-width:600px;margin-bottom:32px;}
+.episodes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);}
+.ep-card{background:var(--bg-card);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:background 0.15s;}
+.ep-card:hover{background:var(--bg-mid)}
+.ep-thumb{width:100%;aspect-ratio:16/9;background:var(--bg-light);position:relative;overflow:hidden;}
+.ep-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s;}
+.ep-card:hover .ep-thumb img{transform:scale(1.03)}
+.ep-thumb-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.ep-platform{position:absolute;bottom:8px;right:8px;background:rgba(13,27,39,0.85);padding:3px 7px;display:flex;align-items:center;gap:5px;}
+.ep-platform svg{width:12px;height:12px}
+.ep-platform span{font-size:8px;font-weight:700;}
+.ep-source-badge{position:absolute;top:8px;left:8px;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;background:rgba(232,97,26,0.9);color:white;}
+.ep-body{padding:14px 16px 18px;display:flex;flex-direction:column;flex:1;}
+.ep-tag{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:6px;}
+.ep-title{font-size:12px;font-weight:600;color:var(--white);line-height:1.35;margin-bottom:4px;}
+.ep-dur{font-size:11px;color:var(--gray);margin-bottom:8px;}
+.ep-desc{font-size:11px;color:var(--gray);line-height:1.6;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;}
+.ep-listen{font-size:11px;font-weight:500;color:var(--offwhite);opacity:0.7;display:inline-flex;align-items:center;gap:4px;margin-top:auto;}
+.ep-listen:hover{opacity:1;color:var(--orange)}
+.ep-skeleton{background:var(--bg-light);border-radius:2px;animation:shimmer 1.5s ease-in-out infinite;}
+.ep-skeleton.thumb{width:100%;aspect-ratio:16/9;}
+.ep-skeleton.line{height:10px;width:80%;}
+.ep-skeleton.short{width:40%;}
+.ep-loading{display:flex;flex-direction:column;gap:8px;padding:16px;}
+@keyframes shimmer{0%,100%{opacity:0.4}50%{opacity:0.8}}
+
+/* PARTNERS */
+.partners{background:#E8EBEE;padding:18px 24px;display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;border-top:1px solid #CCC;}
+.p-logo{height:28px;display:flex;align-items:center;opacity:0.6;transition:opacity 0.15s;}
+.p-logo:hover{opacity:0.9}
+.p-logo-text{font-size:11px;font-weight:700;letter-spacing:0.5px;color:#333;text-transform:uppercase;white-space:nowrap;}
+
+/* FOOTER */
+footer{background:var(--bg-card);border-top:1px solid var(--border);padding:44px 24px 0;}
+.footer-cols{display:grid;grid-template-columns:240px 1fr 1fr 100px;gap:40px;padding-bottom:44px;border-bottom:1px solid var(--border);}
+.f-label{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;}
+.f-headline{font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1.1;color:var(--white);margin-bottom:4px;}
+.f-headline em{color:var(--orange);font-style:normal}
+.f-form{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.f-field{background:var(--bg-light);border:1px solid var(--border);color:var(--white);font-family:'Inter',sans-serif;font-size:12px;padding:9px 12px;outline:none;transition:border-color 0.15s;}
+.f-field::placeholder{color:var(--gray-dim)}
+.f-field:focus{border-color:var(--orange)}
+.f-textarea{resize:none;height:64px}
+.f-btn{background:var(--orange);color:var(--white);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:10px;border:none;cursor:pointer;width:100%;}
+.f-btn:hover{background:#c94e0e}
+.f-links{display:flex;flex-direction:column;gap:9px}
+.f-links a{font-size:12px;color:var(--gray);transition:color 0.15s;}
+.f-links a:hover{color:var(--white)}
+.f-sub-label{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);margin-top:24px;margin-bottom:10px;}
+.f-contact p{font-size:12px;color:var(--gray);line-height:1.8;}
+.footer-logo-col{display:flex;justify-content:flex-end;align-items:flex-start;}
+.footer-logo-col svg{width:52px;opacity:0.6}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:12px 0;}
+.f-privacy{font-size:11px;color:var(--gray-dim)}
+.f-socials{display:flex;align-items:center;gap:16px}
+.f-socials a{color:var(--gray);display:flex;align-items:center;transition:color 0.15s;}
+.f-socials a:hover{color:var(--white)}
+.f-socials svg{width:15px;height:15px}
+.f-copy{font-size:11px;color:var(--gray-dim)}
+
+/* ═══════════════════════════════════════════
+   MOBILE RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+
+  /* NAV */
+  .nav-links { display: none; }
+  #nav-hamburger { display: block !important; }
+  nav { padding: 0 16px; }
+
+  /* HERO */
+  .hero-content {
+    grid-template-columns: 1fr;
+    padding: 32px 16px;
+    gap: 20px;
+  }
+  .hero-title { font-size: 56px; }
+  .hero { min-height: 420px; }
+  .hero-right { order: -1; }
+  .widget { max-width: 100%; }
+
+  /* FEATURED */
+  .featured { grid-template-columns: 1fr; }
+  .feat-img-inner { min-height: 220px; }
+  .feat-img-inner img { max-height: 220px; }
+  .feat-content { padding: 24px 20px; }
+  .feat-headline { font-size: 28px; }
+
+  /* WHAT'S IN PLAY */
+  .wip-section { padding: 32px 16px; }
+  .sec-headline { font-size: 32px; }
+  .cards-grid { grid-template-columns: 1fr 1fr; }
+
+  /* EPISODES */
+  .booth-section { padding: 32px 16px; }
+  .booth-headline { font-size: 28px; }
+  .episodes-grid { grid-template-columns: 1fr; }
+
+  /* PARTNERS */
+  .partners { gap: 16px; padding: 14px 16px; }
+
+  /* FOOTER */
+  .footer-cols {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px 16px;
+  }
+  .footer-logo-col { display: none; }
+  footer { padding: 28px 16px 0; }
+  .footer-bottom { flex-direction: column; gap: 12px; padding: 16px 0; }
+
+  /* LEDGER TICKER */
+  .ledger-pill { padding: 0 10px; font-size: 8px; }
+}
+
+@media (max-width: 600px) {
+  /* HERO */
+  .hero-title { font-size: 44px; }
+  .hero-eyebrow { font-size: 13px; }
+  .hero-desc { font-size: 12px; }
+  .hero { min-height: 380px; }
+  .btn-fill, .btn-outline { font-size: 11px; padding: 10px 14px; }
+  .carousel-prev, .carousel-next { display: none; }
+
+  /* FEATURED */
+  .feat-headline { font-size: 24px; }
+  .feat-body { font-size: 12px; }
+
+  /* WIP cards — single column on small phones */
+  .cards-grid { grid-template-columns: 1fr; }
+
+  /* WIDGET */
+  .wc-score { font-size: 40px; }
+  .w-date { display: none; }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" crossorigin="anonymous"></script>
+<style>img.emoji{height:1em;width:1em;vertical-align:-0.1em;display:inline-block;}</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 28 36" fill="none"><rect x="4" y="0" width="20" height="4" rx="1" fill="#E8611A"/><rect x="4" y="32" width="20" height="4" rx="1" fill="#E8611A"/><path d="M5 4H23C23 4 23 14 14 18C5 22 5 32 5 32" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M23 4C23 4 23 14 14 18C5 22 5 32 23 32" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/><ellipse cx="14" cy="29" rx="6" ry="2.5" fill="#E8611A"/><circle cx="14" cy="18" r="2.5" fill="#E8611A"/></svg>
+    <div class="nav-logo-wordmark"><span class="the">The</span><span class="final">FINAL</span><span class="eight">EIGHT</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="the-eight.html">The Eight</a></li><li><a href="bracket.html">Bracket</a></li>
+    <li><a href="the-floor.html">The Floor</a></li><li><a href="ledger.html">Ledger</a></li><li><a href="about.html">About</a></li>
+  </ul>
+  <div class="nav-live" id="nav-live">
+    <div class="live-dot"></div>
+    <div class="live-text"><span class="ln" id="nav-live-label">LIVE NOW</span><span class="lsub" id="nav-live-sub">WC 2026</span></div>
+  </div>
+  <!-- Hamburger for mobile -->
+  <button id="nav-hamburger" onclick="toggleMobileNav()"
+    style="display:none;background:none;border:none;color:var(--offwhite);font-size:20px;cursor:pointer;padding:4px 8px;margin-left:12px;"
+    aria-label="Menu">☰</button>
+</nav>
+<!-- Mobile nav drawer -->
+<div id="mobile-nav" style="display:none;position:fixed;inset:0;background:rgba(13,27,39,0.97);z-index:300;flex-direction:column;align-items:center;justify-content:center;gap:24px;">
+  <button onclick="toggleMobileNav()" style="position:absolute;top:20px;right:24px;background:none;border:none;color:var(--offwhite);font-size:24px;cursor:pointer;">✕</button>
+  <a href="#" onclick="toggleMobileNav()" style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--white);">Home</a>
+  <a href="the-eight.html" onclick="toggleMobileNav()" style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--white);">The Eight</a>
+  <a href="bracket.html" onclick="toggleMobileNav()" style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--orange);">Bracket</a>
+  <a href="the-floor.html" onclick="toggleMobileNav()" style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--white);">The Floor</a>
+  <a href="ledger.html" onclick="toggleMobileNav()" style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--white);">Ledger</a>
+  <a href="about.html" onclick="toggleMobileNav()" style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--white);">About</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero-section">
+
+  <!-- ── CAROUSEL BACKGROUNDS ── -->
+  <div class="hero-carousel" id="hero-carousel">
+
+    <!-- Slide 1: Trophy + Ball photo -->
+    <div class="hero-slide slide-trophy active" id="slide-0"></div>
+
+    <!-- Slide 2: New Mascots -->
+    <div class="hero-slide" id="slide-1" style="background-image:url('wc_mascots_new.png');background-size:cover;background-position:center top;"></div>
+
+    <!-- Slide 3: WC Emblem -->
+    <div class="hero-slide slide-emblem" id="slide-2"></div>
+
+    <!-- Slide 4: Twitter/X Video -->
+    <div class="hero-slide slide-video" id="slide-3">
+      <!-- Twitter embed loads on demand to avoid blocking -->
+      <div class="hero-video-wrap" id="video-wrap" style="display:none;">
+        <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark"
+          style="margin:0;width:100%;">
+          <a href="https://x.com/fifaworldcup/status/2064878517519589633"></a>
+        </blockquote>
+      </div>
+      <div class="hero-video-overlay"></div>
+      <!-- Fallback background when video not loaded -->
+      <div style="position:absolute;inset:0;background:linear-gradient(160deg,#0A1628,#0D2240);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;" id="video-fallback">
+        <div style="font-size:48px;">⚽</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--offwhite);">FIFA WORLD CUP 2026</div>
+        <a href="https://x.com/fifaworldcup/status/2064878517519589633" target="_blank" rel="noopener"
+           style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--orange);background:rgba(232,97,26,0.1);border:1px solid rgba(232,97,26,0.4);padding:8px 16px;text-decoration:none;transition:all 0.15s;"
+           onmouseover="this.style.background='var(--orange)';this.style.color='white';"
+           onmouseout="this.style.background='rgba(232,97,26,0.1)';this.style.color='var(--orange)';">
+          ▶ Watch on X / Twitter →
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── CAROUSEL CONTROLS ── -->
+  <button class="carousel-prev" onclick="carouselMove(-1)">‹</button>
+  <button class="carousel-next" onclick="carouselMove(1)">›</button>
+  <div class="carousel-dots" id="carousel-dots">
+    <button class="cdot active" onclick="carouselGo(0)"></button>
+    <button class="cdot" onclick="carouselGo(1)"></button>
+    <button class="cdot" onclick="carouselGo(2)"></button>
+    <button class="cdot" onclick="carouselGo(3)"></button>
+  </div>
+  <div class="slide-label" id="slide-label">Trophy · Trionda Ball</div>
+
+  <!-- ── HERO CONTENT (overlaid on carousel) ── -->
+  <div class="hero-content">
+    <div class="hero-left">
+      <p class="hero-eyebrow">The game behind the game.</p>
+      <h1 class="hero-title">
+        <span class="t-white">The Final</span><br>
+        <span class="t-orange">Eight</span>
+      </h1>
+      <p class="hero-desc">From Champions League knockouts to NBA Playoffs, Grand Slams, NFL postseason football, and Formula 1 title races, we focus on the moments that decide seasons.</p>
+      <div class="hero-btns">
+        <a href="the-eight.html" class="btn-fill" id="btn-explore">Explore The World Cup &nbsp;→</a>
+        <a href="bracket.html" class="btn-outline">Make Your Prediction →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="widget" id="hero-widget">
+        <div class="widget-head">
+          <span class="w-live-pill wc" id="hw-pill">⚽ WORLD CUP 2026</span>
+          <span class="w-title" id="hw-title">FIFA World Cup</span>
+          <span class="w-date" id="hw-date">Jun 13 – Jul 19</span>
+        </div>
+        <div id="hw-tabs" class="widget-tabs" style="display:none;"></div>
+        <div id="hw-body">
+          <div style="padding:16px;display:flex;flex-direction:column;gap:8px;">
+            <div style="height:11px;width:85%;background:var(--bg-light);border-radius:2px;animation:shimmer 1.5s ease-in-out infinite;"></div>
+            <div style="height:40px;width:100%;background:var(--bg-light);border-radius:2px;animation:shimmer 1.5s ease-in-out infinite;"></div>
+            <div style="height:11px;width:60%;background:var(--bg-light);border-radius:2px;animation:shimmer 1.5s ease-in-out infinite;"></div>
+            <div style="height:11px;width:75%;background:var(--bg-light);border-radius:2px;animation:shimmer 1.5s ease-in-out infinite;"></div>
+          </div>
+        </div>
+        <div class="widget-foot" id="hw-foot" style="display:none;">
+          <span class="tonight-badge badge-next" id="hw-badge">NEXT</span>
+          <span class="tonight-text" id="hw-foot-text"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FEATURED STORY — World Cup takeover -->
+<div class="featured" id="featured-section">
+  <div class="feat-img">
+    <div class="feat-img-inner" style="background:#000000;position:relative;overflow:hidden;">
+      <img
+        src="2026_FIFA_World_Cup_emblem_svg.webp"
+        alt="FIFA World Cup 2026 Official Emblem"
+        style="width:100%;height:100%;object-fit:contain;object-position:center center;display:block;opacity:0.95;max-height:360px;"
+        onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(160deg,#0A1628,#0D2240)';"
+      >
+      <div class="feat-img-caption" style="background:linear-gradient(transparent,rgba(0,0,0,0.7));color:rgba(255,255,255,0.7);">Official FIFA World Cup 2026™ — Jun 13 – Jul 19</div>
+    </div>
+  </div>
+  <div class="feat-content" id="featured-content">
+    <div class="feat-tag" id="feat-tag">Football</div>
+    <h2 class="feat-headline" id="feat-headline">Before the Whistle:<br>The World Cup is<br>officially here.</h2>
+    <p class="feat-body" id="feat-body">Forty-eight teams, one trophy, and a month of football that will shape careers, legacies, and history.</p>
+    <a href="https://x.com/fifaworldcup/status/2064878517519589633" target="_blank" rel="noopener" class="feat-link" id="feat-link">Catch the latest updates →</a>
+        <a href="https://x.com/_thefinaleight" target="_blank" rel="noopener" class="feat-link" style="margin-top:6px;display:block;color:var(--orange);opacity:0.8;">Our reaction →</a>
+  </div>
+</div>
+
+<!-- WHAT'S IN PLAY -->
+<section class="wip-section">
+  <div class="sec-eyebrow">What's In Play</div>
+  <h2 class="sec-headline">The races, playoffs, and tournaments<br>we're following right now.</h2>
+  <div class="cards-grid" id="wip-grid">
+    <!-- Skeleton cards -->
+    <div class="event-card"><div class="ec-top"><span class="ec-league">LOADING</span><span class="ec-badge b-off">—</span></div><div class="ec-type"><div class="ep-skeleton line" style="height:10px;width:80%;background:var(--bg-light);border-radius:2px;"></div></div><div class="ec-desc"><div class="ep-skeleton line" style="height:9px;width:90%;background:var(--bg-light);border-radius:2px;margin-top:4px;"></div></div><div class="ec-foot"><span class="ec-link">—</span><span class="ec-date">—</span></div></div>
+    <div class="event-card"><div class="ec-top"><span class="ec-league">LOADING</span><span class="ec-badge b-off">—</span></div><div class="ec-type"><div class="ep-skeleton line" style="height:10px;width:80%;background:var(--bg-light);border-radius:2px;"></div></div><div class="ec-foot"><span class="ec-link">—</span><span class="ec-date">—</span></div></div>
+    <div class="event-card"><div class="ec-top"><span class="ec-league">LOADING</span><span class="ec-badge b-off">—</span></div><div class="ec-type"><div class="ep-skeleton line" style="height:10px;width:80%;background:var(--bg-light);border-radius:2px;"></div></div><div class="ec-foot"><span class="ec-link">—</span><span class="ec-date">—</span></div></div>
+    <div class="event-card"><div class="ec-top"><span class="ec-league">LOADING</span><span class="ec-badge b-off">—</span></div><div class="ec-type"><div class="ep-skeleton line" style="height:10px;width:80%;background:var(--bg-light);border-radius:2px;"></div></div><div class="ec-foot"><span class="ec-link">—</span><span class="ec-date">—</span></div></div>
+    <div class="event-card"><div class="ec-top"><span class="ec-league">LOADING</span><span class="ec-badge b-off">—</span></div><div class="ec-type"><div class="ep-skeleton line" style="height:10px;width:80%;background:var(--bg-light);border-radius:2px;"></div></div><div class="ec-foot"><span class="ec-link">—</span><span class="ec-date">—</span></div></div>
+    <div class="event-card"><div class="ec-top"><span class="ec-league">LOADING</span><span class="ec-badge b-off">—</span></div><div class="ec-type"><div class="ep-skeleton line" style="height:10px;width:80%;background:var(--bg-light);border-radius:2px;"></div></div><div class="ec-foot"><span class="ec-link">—</span><span class="ec-date">—</span></div></div>
+  </div>
+</section>
+
+<!-- LEDGER TICKER -->
+<div class="ledger">
+  <div class="ledger-pill">LEDGER</div>
+  <div class="ticker-overflow">
+    <div class="ticker-inner" id="ticker-inner">
+      <div class="tick-item"><span class="tick-label">JUNE 13</span>World Cup 2026 kicks off · USA, Canada, Mexico · 48 teams</div>
+      <div class="tick-item"><span class="tick-label">WORLD CUP</span>Group A: Mexico v South Africa opens the tournament · Jun 11 · 20:00 WAT</div>
+      <div class="tick-item"><span class="tick-label">NBA</span>Finals underway · Follow every game</div>
+      <div class="tick-item"><span class="tick-label">FORMULA 1</span>Antonelli leads the Championship · European leg incoming</div>
+      <div class="tick-item"><span class="tick-label">PODCAST</span>New episode every week · Subscribe on Spotify</div>
+      <div class="tick-item"><span class="tick-label">JUNE 13</span>World Cup 2026 kicks off · USA, Canada, Mexico · 48 teams</div>
+      <div class="tick-item"><span class="tick-label">WORLD CUP</span>Group A: Mexico v South Africa opens the tournament · Jun 11 · 20:00 WAT</div>
+      <div class="tick-item"><span class="tick-label">NBA</span>Finals underway · Follow every game</div>
+      <div class="tick-item"><span class="tick-label">FORMULA 1</span>Antonelli leads the Championship · European leg incoming</div>
+      <div class="tick-item"><span class="tick-label">PODCAST</span>New episode every week · Subscribe on Spotify</div>
+    </div>
+  </div>
+</div>
+
+<!-- FROM THE BOOTH -->
+<section class="booth-section">
+  <div class="sec-eyebrow">From The Booth</div>
+  <h2 class="booth-headline">Catch Every Episode, Bracket, and<br>Prediction.</h2>
+  <div class="episodes-grid" id="episodes-grid">
+    <div class="ep-card"><div class="ep-skeleton thumb"></div><div class="ep-loading"><div class="ep-skeleton line"></div><div class="ep-skeleton short line"></div><div class="ep-skeleton line"></div></div></div>
+    <div class="ep-card"><div class="ep-skeleton thumb"></div><div class="ep-loading"><div class="ep-skeleton line"></div><div class="ep-skeleton short line"></div><div class="ep-skeleton line"></div></div></div>
+    <div class="ep-card"><div class="ep-skeleton thumb"></div><div class="ep-loading"><div class="ep-skeleton line"></div><div class="ep-skeleton short line"></div><div class="ep-skeleton line"></div></div></div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners">
+  <div class="p-logo"><span class="p-logo-text">🏆 FIFA World Cup</span></div>
+  <div class="p-logo"><span class="p-logo-text">🎾 Roland Garros</span></div>
+  <div class="p-logo"><span class="p-logo-text">🏀 NBA Finals</span></div>
+  <div class="p-logo"><span class="p-logo-text">🏎 F1</span></div>
+  <div class="p-logo"><span class="p-logo-text">⚽ Champions League</span></div>
+  <div class="p-logo"><span class="p-logo-text">⚽ FIFA</span></div>
+  <div class="p-logo"><span class="p-logo-text">🏆 FA Cup</span></div>
+  <div class="p-logo"><span class="p-logo-text">⚽ Premier League</span></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-cols">
+    <div>
+      <div class="f-label">Join The Conversation</div>
+      <h3 class="f-headline">Have a take? A prediction? A disagreement? We would love to <em>hear it.</em></h3>
+      <form class="f-form" onsubmit="submitConversation(event);">
+        <input class="f-field" id="footer-name" type="text" placeholder="Your name" required>
+        <input class="f-field" id="footer-subject" type="text" placeholder="Subject / Take">
+        <textarea class="f-field f-textarea" id="footer-message" placeholder="Your message, take or prediction..." required></textarea>
+        <div style="display:flex;gap:8px;">
+          <button type="submit" class="f-btn" onclick="submitViaWhatsApp(event)" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </button>
+          <button type="button" class="f-btn" onclick="submitViaEmail()" style="flex:1;background:var(--bg-light);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:6px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+            Email
+          </button>
+        </div>
+      </form>
+    </div>
+    <div>
+      <div class="f-label">Listen</div>
+      <ul class="f-links"><li><a href="https://linktr.ee/thefinaleight" target="_blank">Apple Podcast</a></li><li><a href="https://linktr.ee/thefinaleight" target="_blank">Spotify</a></li><li><a href="https://www.youtube.com/@TheFinalEightMedia" target="_blank">YouTube</a></li></ul>
+      <div class="f-sub-label">Contact us</div>
+      <div class="f-contact"><p>media@thefinaleight.com</p></div>
+    </div>
+    <div>
+      <div class="f-label">About us</div>
+      <ul class="f-links"><li><a href="the-eight.html">The Eight</a></li><li><a href="ledger.html">Ledger</a></li><li><a href="about.html">About</a></li></ul>
+    </div>
+    <div class="footer-logo-col">
+      <svg viewBox="0 0 52 70" fill="none"><rect x="8" y="0" width="36" height="6" rx="1.5" fill="#E8611A"/><rect x="8" y="64" width="36" height="6" rx="1.5" fill="#E8611A"/><path d="M10 6H42C42 6 42 26 26 35C10 44 10 64 10 64" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M42 6C42 6 42 26 26 35C10 44 10 64 42 64" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/><ellipse cx="26" cy="58" rx="9" ry="4" fill="#E8611A"/><circle cx="26" cy="35" r="4" fill="#E8611A"/></svg>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="f-privacy">Privacy</span>
+    <div class="f-socials">
+      <a href="https://linktr.ee/thefinaleight" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+      <a href="https://linktr.ee/thefinaleight" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+      <a href="https://www.youtube.com/@TheFinalEightMedia" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a>
+      <a href="https://linktr.ee/thefinaleight" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="https://wa.me/message/YHELTV2TEAI6E1" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+    </div>
+    <span class="f-copy">2026 Copyright</span>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════════════
+const SPORTS_KEY = '3daf7f83963f307585b7cc35acadae56';
+const YT_KEY     = 'AIzaSyBkDnmWmszm_KE0iLr3uiEef1EFk9JQc7Y';
+const TFE_CH     = 'UC6KwgeECrQvN5sq1gs-LsNg';
+
+// API-Football World Cup 2026 league ID = 1
+const WC_LEAGUE  = 1;
+const WC_SEASON  = 2026;
+
+const FOOTBALL_API = 'https://v3.football.api-sports.io';
+const HEADERS = { 'x-apisports-key': SPORTS_KEY };
+
+// ═══════════════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════════════
+const fmtDate = d => new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const fmtTime = d => new Date(d).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
+const fmtDuration = iso => {
+  if(!iso) return '';
+  const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?/);
+  if(!m) return '';
+  const h=parseInt(m[1]||0), min=parseInt(m[2]||0);
+  return h>0 ? `${h}h ${min}m` : min>0 ? `${min} Mins` : '';
+};
+const fmtViews = n => {
+  if(!n) return '';
+  const v = parseInt(n);
+  return v>=1000000 ? (v/1000000).toFixed(1)+'M views' : v>=1000 ? Math.floor(v/1000)+'K views' : v+' views';
+};
+
+// Country flag emoji from country name (basic mapping)
+const FLAG = {
+  'Argentina':'🇦🇷','Brazil':'🇧🇷','France':'🇫🇷','Germany':'🇩🇪','Spain':'🇪🇸',
+  'England':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','Portugal':'🇵🇹','Netherlands':'🇳🇱','Italy':'🇮🇹','Belgium':'🇧🇪',
+  'Croatia':'🇭🇷','Morocco':'🇲🇦','Senegal':'🇸🇳','Japan':'🇯🇵','South Korea':'🇰🇷',
+  'USA':'🇺🇸','United States':'🇺🇸','Mexico':'🇲🇽','Canada':'🇨🇦','Uruguay':'🇺🇾',
+  'Colombia':'🇨🇴','Ecuador':'🇪🇨','Chile':'🇨🇱','Peru':'🇵🇪','Venezuela':'🇻🇪',
+  'Nigeria':'🇳🇬','Ghana':'🇬🇭','Cameroon':'🇨🇲','Ivory Coast':'🇨🇮','Egypt':'🇪🇬',
+  'Saudi Arabia':'🇸🇦','Iran':'🇮🇷','Australia':'🇦🇺','Qatar':'🇶🇦','Serbia':'🇷🇸',
+  'Switzerland':'🇨🇭','Denmark':'🇩🇰','Poland':'🇵🇱','Türkiye':'🇹🇷','Turkey':'🇹🇷',
+  'Austria':'🇦🇹','Ukraine':'🇺🇦','Hungary':'🇭🇺','Scotland':'🏴󠁧󠁢󠁳󠁣󠁴󠁿','Wales':'🏴󠁧󠁢󠁷󠁬󠁳󠁿',
+};
+const flag = name => FLAG[name] || '🏳';
+
+// ═══════════════════════════════════════════════════════════
+// WORLD CUP API CALLS
+// ═══════════════════════════════════════════════════════════
+async function wcFetch(path) {
+  const r = await fetch(`${FOOTBALL_API}${path}`, { headers: HEADERS });
+  const d = await r.json();
+  if(d.errors && Object.keys(d.errors).length) throw new Error(JSON.stringify(d.errors));
+  return d.response;
+}
+
+// Get all live WC fixtures
+async function getLiveFixtures() {
+  return wcFetch(`/fixtures?live=all&league=${WC_LEAGUE}&season=${WC_SEASON}`);
+}
+
+// Get next N upcoming WC fixtures
+async function getNextFixtures(n=3) {
+  return wcFetch(`/fixtures?league=${WC_LEAGUE}&season=${WC_SEASON}&status=NS&next=${n}`);
+}
+
+// Get last N finished WC fixtures
+async function getLastFixtures(n=3) {
+  return wcFetch(`/fixtures?league=${WC_LEAGUE}&season=${WC_SEASON}&status=FT&last=${n}`);
+}
+
+// Get WC standings (all groups)
+async function getStandings() {
+  return wcFetch(`/standings?league=${WC_LEAGUE}&season=${WC_SEASON}`);
+}
+
+// ═══════════════════════════════════════════════════════════
+// HERO WIDGET — WORLD CUP
+// ═══════════════════════════════════════════════════════════
+let wcStandings = null;
+let currentGroupIdx = 0;
+
+async function loadHeroWidget() {
+  try {
+    // Fetch live, next, and standings in parallel
+    const [live, next, last, standings] = await Promise.allSettled([
+      getLiveFixtures(),
+      getNextFixtures(3),
+      getLastFixtures(1),
+      getStandings()
+    ]);
+
+    const liveMatches = live.status==='fulfilled' ? live.value : [];
+    const nextMatches = next.status==='fulfilled' ? next.value : [];
+    const lastMatches = last.status==='fulfilled' ? last.value : [];
+    wcStandings       = standings.status==='fulfilled' ? standings.value : null;
+
+    if(liveMatches.length > 0) {
+      // LIVE match(es) — show live score
+      renderHeroLive(liveMatches[0]);
+      setNavLive(true, 'LIVE NOW', 'WORLD CUP');
+    } else if(nextMatches.length > 0) {
+      // No live — show next fixture + group standings
+      renderHeroNext(nextMatches[0], wcStandings);
+      setNavLive(false, 'UP NEXT', 'WORLD CUP');
+    } else if(lastMatches.length > 0) {
+      // Tournament done or between — show last result
+      renderHeroResult(lastMatches[0], wcStandings);
+      setNavLive(false, 'RESULT', 'WORLD CUP');
+    } else {
+      renderHeroPreTournament();
+    }
+
+    // Also update WIP cards and featured
+    updateFeatured(liveMatches, nextMatches, lastMatches);
+    renderWIPCards(liveMatches, nextMatches, lastMatches);
+    updateTicker(liveMatches, nextMatches);
+
+    // Refresh every 60 seconds during live, 5 min otherwise
+    const interval = liveMatches.length > 0 ? 60000 : 300000;
+    setTimeout(loadHeroWidget, interval);
+    if(typeof twemoji!=='undefined') twemoji.parse(document.getElementById('hero-widget'),{folder:'svg',ext:'.svg'});
+    if(typeof twemoji!=='undefined') twemoji.parse(document.getElementById('wip-grid'),{folder:'svg',ext:'.svg'});
+
+  } catch(err) {
+    console.error('WC API error:', err);
+    renderHeroFallback();
+  }
+}
+
+function setNavLive(isLive, label, sub) {
+  document.getElementById('nav-live-label').textContent = label;
+  document.getElementById('nav-live-sub').textContent = sub;
+  const dot = document.querySelector('.live-dot');
+  dot.style.background = isLive ? 'var(--orange)' : '#006341';
+}
+
+// ── LIVE SCORE VIEW ──────────────────────────────────────────
+function renderHeroLive(fx) {
+  const h = fx.teams.home, a = fx.teams.away;
+  const score = fx.goals;
+  const min = fx.fixture.status.elapsed || '';
+  const events = (fx.events||[]).slice(-4).reverse();
+
+  document.getElementById('hw-pill').className = 'w-live-pill live';
+  document.getElementById('hw-pill').textContent = '⚽ LIVE';
+  document.getElementById('hw-title').textContent = fx.league.round || 'World Cup 2026';
+  document.getElementById('hw-date').textContent = `${min}'`;
+
+  const eventsHtml = events.length ? `
+    <div class="wc-events">
+      ${events.map(e => `
+        <div class="wc-event">
+          <span class="ev-min">${e.time.elapsed}'</span>
+          <span class="ev-type ${e.type==='Goal'?'ev-goal':e.detail==='Red Card'?'ev-red':'ev-card'}">${e.type==='Goal'?'⚽':e.detail==='Red Card'?'🟥':'🟨'}</span>
+          <span>${e.player.name} <span style="opacity:0.5">(${e.team.name})</span></span>
+        </div>`).join('')}
+    </div>` : '';
+
+  document.getElementById('hw-body').innerHTML = `
+    <div class="wc-live-match">
+      <div class="wc-live-top">
+        <span class="wc-live-label">LIVE MATCH</span>
+        <span class="wc-minute">${min}'</span>
+      </div>
+      <div class="wc-scoreline">
+        <div class="wc-team">
+          <div class="wc-team-flag">${flag(h.name)}</div>
+          <div class="wc-team-name">${h.name}</div>
+        </div>
+        <div>
+          <div class="wc-score">${score.home ?? 0} – ${score.away ?? 0}</div>
+          <div class="wc-group-label">${fx.league.round||''}</div>
+        </div>
+        <div class="wc-team">
+          <div class="wc-team-flag">${flag(a.name)}</div>
+          <div class="wc-team-name">${a.name}</div>
+        </div>
+      </div>
+    </div>
+    ${eventsHtml}`;
+
+  document.getElementById('hw-foot').style.display = 'flex';
+  document.getElementById('hw-badge').className = 'tonight-badge badge-live';
+  document.getElementById('hw-badge').textContent = 'LIVE';
+  document.getElementById('hw-foot-text').textContent = `${h.name} vs ${a.name} — ${min}' played`;
+
+  // Show group tabs if standings available
+  if(wcStandings) renderGroupTabs();
+}
+
+// ── NEXT FIXTURE VIEW ────────────────────────────────────────
+function renderHeroNext(fx, standings) {
+  const h = fx.teams.home, a = fx.teams.away;
+  const dt = new Date(fx.fixture.date);
+
+  document.getElementById('hw-pill').className = 'w-live-pill next';
+  document.getElementById('hw-pill').textContent = '⚽ WORLD CUP 2026';
+  document.getElementById('hw-title').textContent = fx.league.round || 'Group Stage';
+  document.getElementById('hw-date').textContent = fmtDate(fx.fixture.date);
+
+  document.getElementById('hw-body').innerHTML = `
+    <div class="wc-next">
+      <div class="wc-next-label">NEXT MATCH</div>
+      <div class="wc-next-match">
+        <div class="wc-next-team">
+          <div class="wc-next-flag">${flag(h.name)}</div>
+          <div class="wc-next-name">${h.name}</div>
+        </div>
+        <div class="wc-next-vs">VS</div>
+        <div class="wc-next-team">
+          <div class="wc-next-flag">${flag(a.name)}</div>
+          <div class="wc-next-name">${a.name}</div>
+        </div>
+      </div>
+      <div class="wc-next-time">${fmtTime(fx.fixture.date)}</div>
+      <div class="wc-next-venue">${fx.fixture.venue?.name||''}, ${fx.fixture.venue?.city||''}</div>
+    </div>
+    ${standings ? renderGroupTable(standings, h.name, 4) : ''}`;
+
+  document.getElementById('hw-foot').style.display = 'flex';
+  document.getElementById('hw-badge').className = 'tonight-badge badge-next';
+  document.getElementById('hw-badge').textContent = 'NEXT';
+  document.getElementById('hw-foot-text').textContent = `${h.name} vs ${a.name} · ${fmtTime(fx.fixture.date)}`;
+
+  if(standings) renderGroupTabs(standings);
+}
+
+// ── RESULT VIEW ──────────────────────────────────────────────
+function renderHeroResult(fx, standings) {
+  const h = fx.teams.home, a = fx.teams.away;
+  const score = fx.goals;
+
+  document.getElementById('hw-pill').className = 'w-live-pill wc';
+  document.getElementById('hw-pill').textContent = '⚽ WORLD CUP 2026';
+  document.getElementById('hw-title').textContent = fx.league.round || 'Result';
+  document.getElementById('hw-date').textContent = fmtDate(fx.fixture.date);
+
+  document.getElementById('hw-body').innerHTML = `
+    <div class="wc-live-match">
+      <div class="wc-live-top">
+        <span style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);">RESULT · ${fx.league.round||''}</span>
+      </div>
+      <div class="wc-scoreline">
+        <div class="wc-team">
+          <div class="wc-team-flag">${flag(h.name)}</div>
+          <div class="wc-team-name">${h.name}</div>
+        </div>
+        <div>
+          <div class="wc-score">${score.home} – ${score.away}</div>
+          <div class="wc-group-label">Full Time</div>
+        </div>
+        <div class="wc-team">
+          <div class="wc-team-flag">${flag(a.name)}</div>
+          <div class="wc-team-name">${a.name}</div>
+        </div>
+      </div>
+    </div>
+    ${standings ? renderGroupTable(standings, h.name, 4) : ''}`;
+
+  document.getElementById('hw-foot').style.display = 'none';
+  if(standings) renderGroupTabs(standings);
+}
+
+// ── PRE TOURNAMENT ───────────────────────────────────────────
+function renderHeroPreTournament() {
+  document.getElementById('hw-pill').className = 'w-live-pill wc';
+  document.getElementById('hw-pill').textContent = '⚽ WORLD CUP 2026';
+  document.getElementById('hw-title').textContent = 'FIFA World Cup 2026';
+  document.getElementById('hw-date').textContent = 'Jun 13 – Jul 19';
+
+  document.getElementById('hw-body').innerHTML = `
+    <div class="wc-next" style="text-align:center;padding:24px 16px;">
+      <div style="font-size:48px;margin-bottom:12px;">🏆</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);margin-bottom:8px;">48 Teams. One Trophy.</div>
+      <div style="font-size:12px;color:var(--gray);line-height:1.7;">USA · Canada · Mexico<br>Kicks off June 13, 2026</div>
+    </div>`;
+
+  document.getElementById('hw-foot').style.display = 'flex';
+  document.getElementById('hw-badge').className = 'tonight-badge badge-next';
+  document.getElementById('hw-badge').textContent = 'STARTS';
+  document.getElementById('hw-foot-text').textContent = 'June 13 · Group Stage begins';
+}
+
+function renderHeroFallback() {
+  document.getElementById('hw-body').innerHTML = `
+    <div style="padding:24px;text-align:center;">
+      <div style="font-size:32px;margin-bottom:10px;">🏆</div>
+      <div style="font-size:13px;color:var(--gray);">World Cup 2026<br>Data loading...</div>
+      <a href="https://www.fifa.com" target="_blank" style="color:var(--orange);font-size:11px;margin-top:8px;display:block;">Visit FIFA →</a>
+    </div>`;
+}
+
+// ── GROUP TABLE MINI ─────────────────────────────────────────
+function renderGroupTable(standings, teamName, rows=4) {
+  if(!standings || !standings[0]) return '';
+  // Find the group containing teamName
+  const groups = standings[0].league?.standings || [];
+  let group = groups.find(g => g.some(t => t.team.name === teamName)) || groups[0];
+  if(!group) return '';
+
+  const groupName = group[0]?.group || 'Group';
+  return `
+    <div class="wc-group">
+      <div class="wc-group-header">
+        <span class="wc-group-name">${groupName}</span>
+        <span style="font-size:9px;color:var(--gray-dim);">P W D L Pts</span>
+      </div>
+      <table class="wc-gtable">
+        <tbody>
+          ${group.slice(0,rows).map((t,i) => `
+            <tr class="${i<2?'wc-qual':''}">
+              <td><span class="wc-pos">${t.rank}</span>${flag(t.team.name)} ${t.team.name}</td>
+              <td>${t.all.played}</td>
+              <td>${t.all.win}</td>
+              <td>${t.all.draw}</td>
+              <td>${t.all.lose}</td>
+              <td class="wc-pts">${t.points}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+// ── GROUP TABS ───────────────────────────────────────────────
+function renderGroupTabs(standings) {
+  if(!standings || !standings[0]) return;
+  const groups = standings[0].league?.standings || [];
+  const tabsEl = document.getElementById('hw-tabs');
+  tabsEl.style.display = 'flex';
+  tabsEl.innerHTML = groups.map((g,i) => `
+    <div class="wtab${i===0?' active':''}" onclick="switchWCGroup(this,${i})">${g[0]?.group?.replace('Group ','') || i+1}</div>
+  `).join('');
+}
+
+function switchWCGroup(el, idx) {
+  document.querySelectorAll('#hw-tabs .wtab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  if(!wcStandings || !wcStandings[0]) return;
+  const groups = wcStandings[0].league?.standings || [];
+  const group = groups[idx];
+  if(!group) return;
+  // Replace just the group table part in hw-body
+  const existing = document.querySelector('.wc-group');
+  if(existing) {
+    existing.outerHTML = renderGroupTable(wcStandings, group[0].team.name, 4);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// FEATURED STORY — dynamic
+// ═══════════════════════════════════════════════════════════
+function updateFeatured(live, next, last) {
+  const tagEl = document.getElementById('feat-tag');
+  const headEl = document.getElementById('feat-headline');
+  const bodyEl = document.getElementById('feat-body');
+  const linkEl = document.getElementById('feat-link');
+
+  if(live.length > 0) {
+    const fx = live[0];
+    const h = fx.teams.home, a = fx.teams.away;
+    const s = fx.goals;
+    tagEl.textContent = 'LIVE · WORLD CUP';
+    headEl.innerHTML = `${flag(h.name)} ${h.name} ${s.home??0} – ${s.away??0} ${a.name} ${flag(a.name)}`;
+    bodyEl.textContent = `${fx.league.round} · ${fx.fixture.status.elapsed||0}' played · ${fx.fixture.venue?.name||''}`;
+    linkEl.textContent = 'Follow live coverage →';
+  } else if(next.length > 0) {
+    const fx = next[0];
+    const h = fx.teams.home, a = fx.teams.away;
+    tagEl.textContent = 'FOOTBALL · WORLD CUP 2026';
+    headEl.innerHTML = `Before the Whistle:<br>The World Cup is<br>officially here.`;
+    bodyEl.textContent = `Next up: ${h.name} vs ${a.name} · ${fmtTime(fx.fixture.date)}`;
+    linkEl.textContent = 'Catch Every Episode, Analysis, and Prediction';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// WHAT'S IN PLAY CARDS
+// ═══════════════════════════════════════════════════════════
+function renderWIPCards(live, next, last) {
+  const grid = document.getElementById('wip-grid');
+
+  const cards = [];
+
+  // Live WC matches first (up to 3)
+  live.slice(0,3).forEach(fx => {
+    const h=fx.teams.home, a=fx.teams.away, s=fx.goals;
+    cards.push(`
+      <div class="event-card">
+        <div class="ec-top"><span class="ec-league">FIFA WORLD CUP</span><span class="ec-badge b-live">LIVE</span></div>
+        <div class="ec-type">${fx.league.round||'Group Stage'}</div>
+        <div class="ec-score">${flag(h.name)}${s.home??0} – ${s.away??0}${flag(a.name)}</div>
+        <div class="ec-desc">${h.name} vs ${a.name} · ${fx.fixture.status.elapsed||0}'</div>
+        <div class="ec-foot"><a href="the-eight.html" class="ec-link">View Match ›</a><span class="ec-date">${fx.fixture.venue?.city||'LIVE'}</span></div>
+      </div>`);
+  });
+
+  // Next WC fixtures (fill up to 3 cards)
+  next.slice(0, 3 - cards.length).forEach(fx => {
+    const h=fx.teams.home, a=fx.teams.away;
+    cards.push(`
+      <div class="event-card">
+        <div class="ec-top"><span class="ec-league">FIFA WORLD CUP</span><span class="ec-badge b-next">UP NEXT</span></div>
+        <div class="ec-type">${fx.league.round||'Group Stage'}</div>
+        <div class="ec-desc">${flag(h.name)} ${h.name}<br>vs ${flag(a.name)} ${a.name}</div>
+        <div class="ec-foot"><a href="the-eight.html" class="ec-link">View Fixture ›</a><span class="ec-date">${fmtDate(fx.fixture.date)}</span></div>
+      </div>`);
+  });
+
+  // Last result if no live
+  if(live.length===0 && last.length>0) {
+    const fx=last[0]; const h=fx.teams.home, a=fx.teams.away, s=fx.goals;
+    cards.unshift(`
+      <div class="event-card">
+        <div class="ec-top"><span class="ec-league">FIFA WORLD CUP</span><span class="ec-badge b-result">RESULT</span></div>
+        <div class="ec-type">${fx.league.round||'Group Stage'}</div>
+        <div class="ec-score">${flag(h.name)}${s.home} – ${s.away}${flag(a.name)}</div>
+        <div class="ec-desc">${h.name} vs ${a.name} · Full Time</div>
+        <div class="ec-foot"><a href="the-eight.html" class="ec-link">Match Report ›</a><span class="ec-date">${fmtDate(fx.fixture.date)}</span></div>
+      </div>`);
+  }
+
+  // NBA + F1 cards injected after async load
+  // Fill remaining slots with placeholders until async data arrives
+  while(cards.length < 4) {
+    cards.push(`<div class="event-card" id="nba-wip-card">
+      <div class="ec-top"><span class="ec-league">NBA</span><span class="ec-badge b-off">—</span></div>
+      <div class="ec-type" style="font-size:11px;color:var(--gray);">Loading NBA data...</div>
+      <div class="ec-foot"><span class="ec-link">View →</span><span class="ec-date">—</span></div>
+    </div>`);
+  }
+  cards.push(`<div class="event-card" id="f1-wip-card">
+    <div class="ec-top"><span class="ec-league">FORMULA 1</span><span class="ec-badge b-off">—</span></div>
+    <div class="ec-type" style="font-size:11px;color:var(--gray);">Loading F1 data...</div>
+    <div class="ec-foot"><span class="ec-link">View →</span><span class="ec-date">—</span></div>
+  </div>`);
+  cards.push(`<div class="event-card" id="f1-standings-card">
+    <div class="ec-top"><span class="ec-league">FORMULA 1</span><span class="ec-badge b-off">STANDINGS</span></div>
+    <div class="ec-type" style="font-size:11px;color:var(--gray);">Loading standings...</div>
+    <div class="ec-foot"><span class="ec-link">View →</span><span class="ec-date">—</span></div>
+  </div>`);
+
+  grid.innerHTML = cards.slice(0,6).join('');
+  if(typeof twemoji!=='undefined') twemoji.parse(grid,{folder:'svg',ext:'.svg'});
+}
+
+// ═══════════════════════════════════════════════════════════
+// TICKER — dynamic WC updates
+// ═══════════════════════════════════════════════════════════
+function updateTicker(live, next) {
+  if(live.length===0 && next.length===0) return;
+  const ticker = document.getElementById('ticker-inner');
+  const liveItems = live.map(fx => {
+    const h=fx.teams.home, a=fx.teams.away, s=fx.goals;
+    return `<div class="tick-item"><span class="tick-label">LIVE</span>${h.name} ${s.home??0} – ${s.away??0} ${a.name} · ${fx.fixture.status.elapsed||0}'</div>`;
+  });
+  const nextItems = next.slice(0,2).map(fx => {
+    const h=fx.teams.home, a=fx.teams.away;
+    return `<div class="tick-item"><span class="tick-label">NEXT</span>${h.name} vs ${a.name} · ${fmtTime(fx.fixture.date)}</div>`;
+  });
+  const static1 = `<div class="tick-item"><span class="tick-label">WORLD CUP</span>48 teams · USA, Canada, Mexico · Jun 13 – Jul 19 2026</div>`;
+  const static2 = `<div class="tick-item"><span class="tick-label">PODCAST</span>New episode every week · Subscribe on Spotify</div>`;
+  const all = [...liveItems, ...nextItems, static1, static2];
+  ticker.innerHTML = [...all, ...all].join(''); // duplicate for loop
+}
+
+// ═══════════════════════════════════════════════════════════
+// YOUTUBE — TFE CHANNEL ONLY
+// ═══════════════════════════════════════════════════════════
+async function loadYouTube() {
+  const grid = document.getElementById('episodes-grid');
+  try {
+    const chanR = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${TFE_CH}&key=${YT_KEY}`);
+    const chanD = await chanR.json();
+    if(chanD.error) throw new Error(chanD.error.message);
+    const uploadsId = chanD.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+    if(!uploadsId) throw new Error('No uploads playlist');
+
+    const plR = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${uploadsId}&maxResults=6&key=${YT_KEY}`);
+    const plD = await plR.json();
+    if(plD.error) throw new Error(plD.error.message);
+    const ids = (plD.items||[]).map(i=>i.snippet?.resourceId?.videoId).filter(Boolean).join(',');
+    if(!ids) throw new Error('No video IDs');
+
+    const vR = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=${ids}&key=${YT_KEY}`);
+    const vD = await vR.json();
+    if(vD.error) throw new Error(vD.error.message);
+
+    const videos = (vD.items||[]).slice(0,6);
+    grid.innerHTML = videos.map(v => {
+      const sn=v.snippet||{}, cd=v.contentDetails||{}, st=v.statistics||{};
+      const thumb=sn.thumbnails?.maxres?.url||sn.thumbnails?.high?.url||sn.thumbnails?.medium?.url||'';
+      const dur=fmtDuration(cd.duration), views=fmtViews(st.viewCount);
+      const ytUrl=`https://www.youtube.com/watch?v=${v.id}`;
+      return `
+        <div class="ep-card" onclick="window.open('${ytUrl}','_blank')">
+          <div class="ep-thumb">
+            ${thumb?`<img src="${thumb}" alt="${(sn.title||'').replace(/"/g,"'")}" loading="lazy">`
+              :`<div class="ep-thumb-placeholder" style="background:linear-gradient(135deg,#152232,#0D1B27);width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#E8611A" stroke-width="1" opacity="0.4"/><polygon points="16,12 32,20 16,28" fill="#E8611A" opacity="0.5"/></svg></div>`}
+            <div class="ep-source-badge">TFE</div>
+            <div class="ep-platform"><svg viewBox="0 0 24 24" fill="#FF0000" width="12" height="12"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg><span style="color:#FF0000">YouTube</span></div>
+          </div>
+          <div class="ep-body">
+            <div class="ep-tag">The Final Eight</div>
+            <div class="ep-title">${sn.title||'Untitled'}</div>
+            <div class="ep-dur">${[dur,views].filter(Boolean).join(' · ')}</div>
+            <div class="ep-desc">${(sn.description||'').split('\n')[0]}</div>
+            <span class="ep-listen">Watch on YouTube ›</span>
+          </div>
+        </div>`;
+    }).join('');
+    if(typeof twemoji!=='undefined') twemoji.parse(grid,{folder:'svg',ext:'.svg'});
+  } catch(err) {
+    console.error('YT error:', err);
+    grid.innerHTML = `<div style="grid-column:1/-1;padding:32px;text-align:center;color:var(--gray);">Could not load videos. <a href="https://www.youtube.com/@TheFinalEightMedia" target="_blank" style="color:var(--orange)">Watch on YouTube →</a></div>`;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// NBA API — api-sports.io
+// ═══════════════════════════════════════════════════════════
+const NBA_API = 'https://v1.basketball.api-sports.io';
+const NBA_LEAGUE = 12; // NBA
+const NBA_SEASON = '2025-2026'; // Finals ongoing Jun 2026
+
+async function loadNBA() {
+  try {
+    // Get live NBA games first
+    const liveR = await fetch(`${NBA_API}/games?league=${NBA_LEAGUE}&season=${NBA_SEASON}&live=all`, { headers: HEADERS });
+    const liveD = await liveR.json();
+    const liveGames = liveD.response || [];
+
+    if(liveGames.length > 0) {
+      const g = liveGames[0];
+      const h = g.teams.home, a = g.teams.away, s = g.scores;
+      updateWIPCard('nba-wip-card', `
+        <div class="ec-top"><span class="ec-league">NBA</span><span class="ec-badge b-live">LIVE</span></div>
+        <div class="ec-type">${g.stage||'NBA 2026'}</div>
+        <div class="ec-score">🏀${s.home?.total??0} – ${s.away?.total??0}</div>
+        <div class="ec-desc">${h.name} vs ${a.name} · Q${g.periods?.current||''}</div>
+        <div class="ec-foot"><a href="https://www.nba.com" target="_blank" class="ec-link">View Game ›</a><span class="ec-date">LIVE</span></div>`);
+      return;
+    }
+
+    // Get next/recent NBA games
+    const nextR = await fetch(`${NBA_API}/games?league=${NBA_LEAGUE}&season=${NBA_SEASON}&next=1`, { headers: HEADERS });
+    const nextD = await nextR.json();
+    const nextGames = nextD.response || [];
+
+    if(nextGames.length > 0) {
+      const g = nextGames[0];
+      const h = g.teams.home, a = g.teams.away;
+      const dt = new Date(g.date);
+      updateWIPCard('nba-wip-card', `
+        <div class="ec-top"><span class="ec-league">NBA</span><span class="ec-badge b-next">NEXT</span></div>
+        <div class="ec-type">${g.stage||'NBA Finals'}</div>
+        <div class="ec-desc">🏀 ${h.name}<br>vs ${a.name}</div>
+        <div class="ec-foot"><a href="https://www.nba.com" target="_blank" class="ec-link">View Series ›</a><span class="ec-date">${fmtDate(g.date)}</span></div>`);
+    } else {
+      // Last result
+      const lastR = await fetch(`${NBA_API}/games?league=${NBA_LEAGUE}&season=${NBA_SEASON}&last=1`, { headers: HEADERS });
+      const lastD = await lastR.json();
+      const games = lastD.response || [];
+      if(games.length > 0) {
+        const g = games[0];
+        const h = g.teams.home, a = g.teams.away, s = g.scores;
+        const hw = s.home?.total > s.away?.total;
+        updateWIPCard('nba-wip-card', `
+          <div class="ec-top"><span class="ec-league">NBA</span><span class="ec-badge b-result">RESULT</span></div>
+          <div class="ec-type">${g.stage||'NBA 2026'}</div>
+          <div class="ec-score">🏀${s.home?.total} – ${s.away?.total}</div>
+          <div class="ec-desc">${h.name} vs ${a.name} · Final</div>
+          <div class="ec-foot"><a href="https://www.nba.com" target="_blank" class="ec-link">Box Score ›</a><span class="ec-date">${fmtDate(g.date)}</span></div>`);
+      }
+    }
+  } catch(err) {
+    console.error('NBA API error:', err);
+    // Fallback: show known NBA Finals 2026 info
+    updateWIPCard('nba-wip-card', `
+      <div class="ec-top"><span class="ec-league">NBA</span><span class="ec-badge b-next">FINALS</span></div>
+      <div class="ec-type">🏀 NBA Finals 2026</div>
+      <div class="ec-score" style="font-size:22px;color:var(--orange);">Spurs vs Knicks</div>
+      <div class="ec-desc">Series ongoing · Spurs lead prediction</div>
+      <div class="ec-foot"><a href="https://www.nba.com" target="_blank" class="ec-link">NBA.com ›</a><span class="ec-date">JUNE 2026</span></div>`);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// F1 API — api-sports.io
+// ═══════════════════════════════════════════════════════════
+const F1_API = 'https://v1.formula-1.api-sports.io';
+const F1_SEASON = 2026;
+
+async function loadF1() {
+  try {
+    // Get next race
+    const racesR = await fetch(`${F1_API}/races?season=${F1_SEASON}&next=1`, { headers: HEADERS });
+    const racesD = await racesR.json();
+    const races = racesD.response || [];
+
+    // Get standings
+    const standR = await fetch(`${F1_API}/rankings/drivers?season=${F1_SEASON}`, { headers: HEADERS });
+    const standD = await standR.json();
+    const drivers = (standD.response || []).slice(0, 5);
+
+    if(races.length > 0) {
+      const r = races[0];
+      const circuit = r.circuit?.name || '';
+      const country = r.competition?.location?.country || '';
+
+      // Check if race weekend is live — any session in progress
+      const sessions = r.sessions || {};
+      const now = new Date();
+      let liveSession = null;
+      let nextSession = null;
+
+      const sessionOrder = ['fp1','fp2','fp3','sprint_qualifying','sprint','qualifying','race'];
+      for(const s of sessionOrder) {
+        if(sessions[s]) {
+          const sDate = new Date(sessions[s]);
+          const diff = (now - sDate) / 60000; // mins since session start
+          if(diff >= 0 && diff < 200) { liveSession = s; break; }
+          if(sDate > now && !nextSession) nextSession = s;
+        }
+      }
+
+      const badge = liveSession ? 'b-live' : 'b-next';
+      const badgeText = liveSession ? 'LIVE' : 'NEXT RACE';
+      const sessionLabel = liveSession
+        ? `🔴 ${liveSession.replace('_',' ').toUpperCase()} LIVE`
+        : nextSession ? `Next: ${nextSession.replace('_',' ').toUpperCase()}` : '';
+
+      updateWIPCard('f1-wip-card', `
+        <div class="ec-top"><span class="ec-league">FORMULA 1</span><span class="ec-badge ${badge}">${badgeText}</span></div>
+        <div class="ec-type">🏎 ${r.competition?.name || 'Grand Prix'}</div>
+        <div class="ec-desc">${circuit}<br>${country} · ${fmtDate(r.date)}</div>
+        ${sessionLabel ? `<div style="font-size:9px;color:var(--orange);font-weight:700;letter-spacing:1px;padding:4px 0;">${sessionLabel}</div>` : ''}
+        <div class="ec-foot"><a href="https://www.formula1.com" target="_blank" class="ec-link">Race Details ›</a><span class="ec-date">${fmtDate(r.date)}</span></div>`);
+    }
+
+    if(drivers.length > 0) {
+      const rows = drivers.map(d => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border2);">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:9px;color:var(--gray-dim);width:14px;">${d.position}</span>
+            <span style="font-size:11px;color:var(--offwhite);font-weight:500;">${d.driver?.name?.split(' ').pop()||''}</span>
+          </div>
+          <span style="font-family:'Courier Prime',monospace;font-size:11px;color:var(--orange);font-weight:700;">${d.points} pts</span>
+        </div>`).join('');
+
+      updateWIPCard('f1-standings-card', `
+        <div class="ec-top"><span class="ec-league">FORMULA 1</span><span class="ec-badge b-result">STANDINGS</span></div>
+        <div style="padding:6px 0 0;">${rows}</div>
+        <div class="ec-foot"><a href="https://www.formula1.com/en/results" target="_blank" class="ec-link">Full Standings ›</a><span class="ec-date">${F1_SEASON}</span></div>`);
+    }
+
+  } catch(err) {
+    console.error('F1 API error:', err);
+    updateWIPCard('f1-wip-card', `
+      <div class="ec-top"><span class="ec-league">FORMULA 1</span><span class="ec-badge b-off">2026 SEASON</span></div>
+      <div class="ec-type">🏎 2026 F1 Championship</div>
+      <div class="ec-desc">Drivers & Constructors title race ongoing. Check formula1.com for latest standings.</div>
+      <div class="ec-foot"><a href="https://www.formula1.com" target="_blank" class="ec-link">formula1.com ›</a><span class="ec-date">ONGOING</span></div>`);
+    updateWIPCard('f1-standings-card', `
+      <div class="ec-top"><span class="ec-league">FORMULA 1</span><span class="ec-badge b-off">STANDINGS</span></div>
+      <div class="ec-type">2026 Drivers Championship</div>
+      <div class="ec-desc">Live standings unavailable.<br>Check formula1.com for updates.</div>
+      <div class="ec-foot"><a href="https://www.formula1.com/en/results" target="_blank" class="ec-link">Full Standings ›</a><span class="ec-date">2026</span></div>`);
+  }
+}
+
+function updateWIPCard(id, html) {
+  const el = document.getElementById(id);
+  if(el) el.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════
+// FOOTER FORM — WhatsApp + Email submit
+// ═══════════════════════════════════════════════════════════
+function toggleMobileNav() {
+  const nav = document.getElementById('mobile-nav');
+  nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+  document.body.style.overflow = nav.style.display === 'flex' ? 'hidden' : '';
+}
+
+function getFormData() {
+  const name    = document.getElementById('footer-name')?.value.trim() || '';
+  const subject = document.getElementById('footer-subject')?.value.trim() || '';
+  const message = document.getElementById('footer-message')?.value.trim() || '';
+  return { name, subject, message };
+}
+
+function submitViaWhatsApp(e) {
+  e.preventDefault();
+  const { name, subject, message } = getFormData();
+  if(!name || !message) { alert('Please fill in your name and message.'); return; }
+  const text = `Hi The Final Eight 👋
+
+Name: ${name}
+${subject ? 'Subject: '+subject+'
+' : ''}Message: ${message}`;
+  window.open(`https://wa.me/message/YHELTV2TEAI6E1?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+function submitViaEmail() {
+  const { name, subject, message } = getFormData();
+  if(!name || !message) { alert('Please fill in your name and message.'); return; }
+  const subjectLine = subject || `Message from ${name} — The Final Eight`;
+  const body = `Name: ${name}
+
+${message}`;
+  window.open(`mailto:media@thefinaleight.com?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(body)}`, '_blank');
+}
+
+function submitConversation(e) { e.preventDefault(); }
+
+// ═══════════════════════════════════════════════════════════
+// HERO CAROUSEL
+// ═══════════════════════════════════════════════════════════
+const SLIDE_COUNT = 4;
+const SLIDE_LABELS = [
+  'Trophy · Trionda Ball',
+  'FIFA World Cup 2026 Mascots',
+  'Official Emblem 2026',
+  '▶ Watch Official Clip'
+];
+let curSlide = 0;
+let carouselTimer = null;
+let twitterLoaded = false;
+
+function carouselGo(idx) {
+  // Deactivate current
+  document.getElementById(`slide-${curSlide}`)?.classList.remove('active');
+  document.querySelectorAll('.cdot')[curSlide]?.classList.remove('active');
+
+  curSlide = ((idx % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT;
+
+  // Activate new
+  document.getElementById(`slide-${curSlide}`)?.classList.add('active');
+  document.querySelectorAll('.cdot')[curSlide]?.classList.add('active');
+  document.getElementById('slide-label').textContent = SLIDE_LABELS[curSlide];
+
+  // Load Twitter embed on first visit to slide 3
+  if(curSlide === 3 && !twitterLoaded) {
+    twitterLoaded = true;
+    const wrap = document.getElementById('video-wrap');
+    const fallback = document.getElementById('video-fallback');
+    if(typeof twttr !== 'undefined') {
+      twttr.widgets.load(wrap);
+      wrap.style.display = 'flex';
+      fallback.style.display = 'none';
+    } else {
+      // Load Twitter widget script on demand
+      const script = document.createElement('script');
+      script.src = 'https://platform.twitter.com/widgets.js';
+      script.onload = () => {
+        if(typeof twttr !== 'undefined') {
+          twttr.widgets.load(wrap);
+          wrap.style.display = 'flex';
+          fallback.style.display = 'none';
+        }
+      };
+      document.head.appendChild(script);
+    }
+  }
+
+  // Reset timer
+  resetCarouselTimer();
+}
+
+function carouselMove(dir) { carouselGo(curSlide + dir); }
+
+function resetCarouselTimer() {
+  clearInterval(carouselTimer);
+  carouselTimer = setInterval(() => carouselGo(curSlide + 1), 5000);
+}
+
+// Pause on hover
+document.addEventListener('DOMContentLoaded', () => {
+  const hero = document.getElementById('hero-section');
+  if(hero) {
+    hero.addEventListener('mouseenter', () => clearInterval(carouselTimer));
+    hero.addEventListener('mouseleave', () => resetCarouselTimer());
+  }
+  // Swipe support for mobile
+  let touchStartX = 0;
+  hero?.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+  hero?.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if(Math.abs(dx) > 50) carouselMove(dx < 0 ? 1 : -1);
+  });
+});
+
+// Start carousel
+resetCarouselTimer();
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+loadHeroWidget();
+loadYouTube();
+loadNBA();
+loadF1();
+</script>
+</body>
+</html>

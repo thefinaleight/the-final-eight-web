@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Eight — World Cup 2026 · The Final Eight</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#0D1B27;--bg-card:#111E2B;--bg-mid:#152232;--bg-light:#1A2D3E;
+  --orange:#E8611A;--white:#FFFFFF;--offwhite:#D8E0E8;--gray:#7A8A99;
+  --gray-dim:#3A4A5A;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.05);
+  --gold:#FFD700;--green:#00875A;--red:#E53935;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit}
+img.emoji{height:1.1em;width:1.1em;vertical-align:-0.1em;display:inline-block;}
+
+/* NAV */
+nav{background:var(--bg);border-bottom:1px solid var(--border);height:50px;display:flex;align-items:center;padding:0 24px;position:sticky;top:0;z-index:100;}
+.nav-logo{display:flex;align-items:center;gap:8px;margin-right:auto;}
+.nav-logo svg{width:24px;height:30px}
+.nav-wm{display:flex;flex-direction:column;line-height:1;}
+.nav-wm .the{font-size:7px;font-weight:700;letter-spacing:3px;text-transform:uppercase;}
+.nav-wm .final{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;}
+.nav-wm .eight{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:var(--orange);}
+.nav-links{display:flex;gap:24px;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--offwhite);opacity:.75;transition:opacity .15s;}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--orange)}
+.nav-live{margin-left:auto;display:flex;align-items:center;gap:6px;}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.live-text .ln{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);}
+.live-text .lsub{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);display:block;}
+
+/* PAGE HERO */
+.page-hero{
+  background:linear-gradient(160deg,#091828 0%,#0E1E2E 100%);
+  border-bottom:1px solid var(--border);
+  padding:40px 24px 32px;
+  position:relative;overflow:hidden;
+}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 85% 50%,rgba(232,97,26,0.07) 0%,transparent 70%);}
+.page-hero-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+.ph-left{}
+.ph-eyebrow{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.ph-eyebrow::before{content:'——';letter-spacing:-3px;opacity:.6;}
+.ph-title{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:.9;letter-spacing:1px;}
+.ph-title em{color:var(--orange);font-style:normal;}
+.ph-sub{font-size:12px;color:var(--gray);margin-top:8px;}
+
+/* LIVE MATCH STRIP — top hero area */
+.match-strip{
+  display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;
+  background:var(--bg-card);
+  border-bottom:1px solid var(--border);
+}
+.strip-divider{background:var(--border);width:1px;}
+.match-cell{padding:20px 24px;display:flex;flex-direction:column;gap:6px;position:relative;}
+.mc-label{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:6px;}
+.mc-label.recent{color:var(--gray);}
+.mc-label.live{color:var(--orange);}
+.mc-label.live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 1.5s ease-in-out infinite;}
+.mc-label.next{color:var(--green);}
+.mc-teams{display:flex;align-items:center;gap:10px;justify-content:space-between;}
+.mc-team{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;text-align:center;}
+.mc-flag{font-size:22px;}
+.mc-name{font-size:11px;font-weight:600;color:var(--offwhite);}
+.mc-score{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--orange);letter-spacing:2px;padding:0 12px;text-align:center;}
+.mc-score.live-score{color:var(--orange);}
+.mc-score.final{color:var(--offwhite);}
+.mc-meta{font-size:10px;color:var(--gray);text-align:center;margin-top:2px;}
+.mc-group{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-dim);}
+/* Countdown */
+.countdown{display:flex;gap:8px;justify-content:center;margin-top:4px;}
+.cd-unit{text-align:center;}
+.cd-num{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--green);line-height:1;}
+.cd-lbl{font-size:8px;color:var(--gray-dim);letter-spacing:1px;text-transform:uppercase;}
+
+/* SECTION SCAFFOLDING */
+.section{padding:40px 24px;}
+.section+.section{border-top:1px solid var(--border);}
+.sec-eyebrow{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.sec-eyebrow::before{content:'——';letter-spacing:-3px;opacity:.6;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.5px;margin-bottom:24px;}
+.sec-title em{color:var(--orange);font-style:normal;}
+
+/* RESULTS + SCHEDULE */
+.fixtures-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border2);}
+
+.day-block{background:var(--bg-card);}
+.day-header{
+  padding:10px 16px;
+  background:var(--bg-light);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.day-date{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;}
+.day-badge{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;}
+.today-badge{background:var(--orange);color:white;}
+.yesterday-badge{background:var(--gray-dim);color:var(--offwhite);}
+.tomorrow-badge{background:rgba(0,135,90,.3);color:#4ADE80;}
+.upcoming-badge{color:var(--gray-dim);font-size:9px;}
+
+.fixture-row{
+  display:flex;align-items:center;
+  padding:10px 16px;
+  border-bottom:1px solid var(--border2);
+  gap:8px;
+  transition:background .1s;
+}
+.fixture-row:last-child{border-bottom:none;}
+.fixture-row:hover{background:rgba(255,255,255,.02);}
+.fixture-row.today-match{background:rgba(232,97,26,.05);border-left:2px solid var(--orange);}
+.fr-group{
+  font-size:8px;font-weight:700;letter-spacing:1.5px;
+  background:rgba(255,255,255,.07);
+  padding:2px 6px;color:var(--offwhite);
+  flex-shrink:0;width:24px;text-align:center;
+}
+.fr-teams{display:flex;align-items:center;gap:6px;flex:1;min-width:0;}
+.fr-team{display:flex;align-items:center;gap:5px;flex:1;}
+.fr-team.right{justify-content:flex-end;text-align:right;}
+.fr-flag{font-size:14px;flex-shrink:0;}
+.fr-name{font-size:11px;font-weight:500;color:var(--offwhite);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px;}
+.fr-score{
+  font-family:'Bebas Neue',sans-serif;font-size:18px;
+  color:var(--offwhite);padding:0 8px;text-align:center;
+  flex-shrink:0;min-width:44px;
+}
+.fr-score.live{color:var(--orange);}
+.fr-score.upcoming{font-size:11px;color:var(--gray);font-family:'Courier Prime',monospace;font-weight:400;}
+.fr-status{flex-shrink:0;}
+.fr-live-dot{width:5px;height:5px;border-radius:50%;background:var(--orange);animation:pulse 1.5s ease-in-out infinite;}
+
+/* SHOW MORE */
+.show-more-btn{
+  width:100%;padding:12px;
+  background:none;border:none;border-top:1px solid var(--border2);
+  color:var(--gray);font-size:11px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;cursor:pointer;transition:all .15s;
+}
+.show-more-btn:hover{background:rgba(255,255,255,.03);color:var(--orange);}
+
+/* GROUP STANDINGS GRID */
+.standings-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border2);}
+.group-table{background:var(--bg-card);}
+.gt-header{
+  padding:8px 14px;
+  background:var(--bg-light);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.gt-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;}
+.gt-status{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-dim);}
+.gt-table{width:100%;border-collapse:collapse;}
+.gt-table thead th{
+  font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gray-dim);padding:5px 10px;text-align:right;
+  border-bottom:1px solid var(--border2);
+}
+.gt-table thead th:first-child{text-align:left;}
+.gt-table tbody tr{border-bottom:1px solid var(--border2);transition:background .1s;}
+.gt-table tbody tr:last-child{border-bottom:none;}
+.gt-table tbody tr:hover{background:rgba(255,255,255,.02);}
+.gt-table tbody tr.qualified{background:rgba(0,135,90,.05);}
+.gt-table tbody td{font-size:11px;padding:7px 10px;text-align:right;color:var(--offwhite);}
+.gt-table tbody td:first-child{text-align:left;}
+.td-team{display:flex;align-items:center;gap:6px;}
+.td-pos{font-size:9px;color:var(--gray-dim);width:12px;flex-shrink:0;text-align:center;}
+.td-flag{font-size:13px;flex-shrink:0;}
+.td-name{font-size:11px;font-weight:500;}
+.td-pts{font-weight:700;color:var(--orange);}
+.td-qual{color:var(--green);font-size:9px;font-weight:700;}
+
+/* LOADING SKELETON */
+@keyframes shimmer{0%,100%{opacity:.4}50%{opacity:.8}}
+.skel{background:var(--bg-light);border-radius:2px;animation:shimmer 1.5s ease-in-out infinite;}
+
+/* PODCAST SECTION */
+.ep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border2);}
+.ep-card{background:var(--bg-card);overflow:hidden;cursor:pointer;transition:background .15s;}
+.ep-card:hover{background:var(--bg-mid);}
+.ep-thumb{width:100%;aspect-ratio:16/9;background:var(--bg-light);position:relative;overflow:hidden;}
+.ep-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s;}
+.ep-card:hover .ep-thumb img{transform:scale(1.03);}
+.ep-platform{position:absolute;bottom:8px;right:8px;background:rgba(13,27,39,.85);padding:3px 7px;display:flex;align-items:center;gap:4px;}
+.ep-body{padding:14px 16px 18px;}
+.ep-tag{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:6px;}
+.ep-title{font-size:12px;font-weight:600;color:var(--white);line-height:1.35;margin-bottom:4px;}
+.ep-dur{font-size:11px;color:var(--gray);margin-bottom:8px;}
+.ep-desc{font-size:11px;color:var(--gray);line-height:1.6;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.ep-watch{font-size:11px;font-weight:500;color:var(--offwhite);opacity:.7;}
+.ep-card:hover .ep-watch{opacity:1;color:var(--orange);}
+
+/* FOOTER */
+footer{background:var(--bg-card);border-top:1px solid var(--border);padding:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;color:var(--orange);opacity:.5;}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{font-size:11px;color:var(--gray);transition:color .15s;}
+.footer-links a:hover{color:var(--white);}
+.footer-copy{font-size:11px;color:var(--gray-dim);}
+
+/* MOBILE */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .match-strip{grid-template-columns:1fr;border:none;}
+  .strip-divider{display:none;}
+  .match-cell{border-bottom:1px solid var(--border);}
+  .fixtures-wrap{grid-template-columns:1fr;}
+  .standings-grid{grid-template-columns:repeat(2,1fr);}
+  .ep-grid{grid-template-columns:1fr;}
+  .sec-title{font-size:28px;}
+}
+@media(max-width:600px){
+  .standings-grid{grid-template-columns:1fr;}
+  .ph-title{font-size:36px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 28 36" fill="none"><rect x="4" y="0" width="20" height="4" rx="1" fill="#E8611A"/><rect x="4" y="32" width="20" height="4" rx="1" fill="#E8611A"/><path d="M5 4H23C23 4 23 14 14 18C5 22 5 32 5 32" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M23 4C23 4 23 14 14 18C5 22 5 32 23 32" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/><ellipse cx="14" cy="29" rx="6" ry="2.5" fill="#E8611A"/><circle cx="14" cy="18" r="2.5" fill="#E8611A"/></svg>
+    <div class="nav-wm"><span class="the">The</span><span class="final">FINAL</span><span class="eight">EIGHT</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="the-eight.html" class="active">The Eight</a>
+    <a href="bracket.html">Bracket</a>
+    <a href="the-floor.html">The Floor</a>
+    <a href="ledger.html">Ledger</a>
+    <a href="about.html">About</a>
+  </div>
+  <div class="nav-live">
+    <div class="live-dot"></div>
+    <div class="live-text"><span class="ln">LIVE NOW</span><span class="lsub">WC 2026</span></div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="ph-left">
+      <div class="ph-eyebrow">The Eight · World Cup 2026</div>
+      <h1 class="ph-title">⚽ FIFA World Cup<br><em>2026</em></h1>
+      <p class="ph-sub">48 teams · USA, Canada & Mexico · Jun 13 – Jul 19, 2026</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);">Data powered by</div>
+      <div style="display:flex;gap:10px;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1px;color:var(--offwhite);border:1px solid var(--border);padding:4px 10px;">API-Sports</span>
+        <span style="font-size:10px;font-weight:600;letter-spacing:1px;color:var(--offwhite);border:1px solid var(--border);padding:4px 10px;">YouTube API</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MATCH STRIP — Recent · Live · Next ══════════════════════ -->
+<div class="match-strip" id="match-strip">
+  <!-- Populated by JS -->
+  <div class="match-cell">
+    <div class="mc-label recent">Last Result</div>
+    <div class="skel" style="height:80px;border-radius:2px;"></div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="match-cell">
+    <div class="mc-label live">Live Now</div>
+    <div class="skel" style="height:80px;border-radius:2px;"></div>
+  </div>
+  <div class="strip-divider"></div>
+  <div class="match-cell">
+    <div class="mc-label next">Next Match</div>
+    <div class="skel" style="height:80px;border-radius:2px;"></div>
+  </div>
+</div>
+
+<!-- ══ SECTION 1: RESULTS + SCHEDULE ═════════════════════════ -->
+<section class="section">
+  <div class="sec-eyebrow">Fixtures & Results</div>
+  <h2 class="sec-title">Results, <em>Today</em> & Coming Up</h2>
+  <div class="fixtures-wrap" id="fixtures-wrap">
+    <div style="background:var(--bg-card);padding:24px;grid-column:1/-1;">
+      <div class="skel" style="height:200px;border-radius:2px;"></div>
+    </div>
+  </div>
+  <button class="show-more-btn" id="show-more-btn" onclick="showMoreDays()" style="display:none;">
+    Show more days ↓
+  </button>
+</section>
+
+<!-- ══ SECTION 2: LIVE GROUP STANDINGS ═══════════════════════ -->
+<section class="section">
+  <div class="sec-eyebrow">Group Stage</div>
+  <h2 class="sec-title">Live <em>Group Standings</em></h2>
+  <div class="standings-grid" id="standings-grid">
+    <!-- 12 skeleton cards -->
+    <div style="background:var(--bg-card);padding:16px;"><div class="skel" style="height:120px;border-radius:2px;"></div></div>
+    <div style="background:var(--bg-card);padding:16px;"><div class="skel" style="height:120px;border-radius:2px;"></div></div>
+    <div style="background:var(--bg-card);padding:16px;"><div class="skel" style="height:120px;border-radius:2px;"></div></div>
+    <div style="background:var(--bg-card);padding:16px;"><div class="skel" style="height:120px;border-radius:2px;"></div></div>
+    <div style="background:var(--bg-card);padding:16px;"><div class="skel" style="height:120px;border-radius:2px;"></div></div>
+    <div style="background:var(--bg-card);padding:16px;"><div class="skel" style="height:120px;border-radius:2px;"></div></div>
+    <div style="background:var(--bg-card);padding:16px;"><div class="skel" style="height:120px;border-radius:2px;"></div></div>
+    <div style="background:var(--bg-card);padding:16px;"><div class="skel" style="height:120px;border-radius:2px;"></div></div>
+    <div style="background:var(--bg-card);padding:16px;"><div class="skel" style="height:120px;border-radius:2px;"></div></div>
+    <div style="background:var(--bg-card);padding:16px;"><div class="skel" style="height:120px;border-radius:2px;"></div></div>
+    <div style="background:var(--bg-card);padding:16px;"><div class="skel" style="height:120px;border-radius:2px;"></div></div>
+    <div style="background:var(--bg-card);padding:16px;"><div class="skel" style="height:120px;border-radius:2px;"></div></div>
+  </div>
+</section>
+
+<!-- ══ SECTION 3: PODCAST + COVERAGE ════════════════════════ -->
+<section class="section">
+  <div class="sec-eyebrow">From The Booth</div>
+  <h2 class="sec-title">TFE <em>World Cup</em> Coverage</h2>
+  <div class="ep-grid" id="ep-grid">
+    <div class="ep-card"><div class="ep-thumb"><div class="skel" style="width:100%;height:100%;position:absolute;inset:0;"></div></div><div class="ep-body"><div class="skel" style="height:10px;width:80%;margin-bottom:8px;"></div><div class="skel" style="height:10px;width:55%;"></div></div></div>
+    <div class="ep-card"><div class="ep-thumb"><div class="skel" style="width:100%;height:100%;position:absolute;inset:0;"></div></div><div class="ep-body"><div class="skel" style="height:10px;width:80%;margin-bottom:8px;"></div><div class="skel" style="height:10px;width:55%;"></div></div></div>
+    <div class="ep-card"><div class="ep-thumb"><div class="skel" style="width:100%;height:100%;position:absolute;inset:0;"></div></div><div class="ep-body"><div class="skel" style="height:10px;width:80%;margin-bottom:8px;"></div><div class="skel" style="height:10px;width:55%;"></div></div></div>
+  </div>
+  <div style="margin-top:16px;text-align:center;">
+    <a href="https://www.youtube.com/@TheFinalEightMedia" target="_blank"
+       style="display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--offwhite);border:1px solid var(--border);padding:10px 20px;transition:all .15s;"
+       onmouseover="this.style.borderColor='var(--orange)';this.style.color='var(--orange)';"
+       onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--offwhite)';">
+      ▶ All Episodes on YouTube →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">The Final Eight</span>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="bracket.html">Bracket</a>
+    <a href="the-floor.html">The Floor</a>
+    <a href="ledger.html">Ledger</a>
+    <a href="about.html">About</a>
+  </div>
+  <span class="footer-copy">© 2026 The Final Eight</span>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════════════
+const SPORTS_KEY = '3daf7f83963f307585b7cc35acadae56';
+const YT_KEY     = 'AIzaSyBkDnmWmszm_KE0iLr3uiEef1EFk9JQc7Y';
+const TFE_CH     = 'UC6KwgeECrQvN5sq1gs-LsNg';
+const WC_LEAGUE  = 1;
+const WC_SEASON  = 2026;
+const FBALL_API  = 'https://v3.football.api-sports.io';
+const HEADERS    = { 'x-apisports-key': SPORTS_KEY };
+
+// ═══════════════════════════════════════════════════════════
+// ALL 72 FIXTURES (from official schedule image)
+// ═══════════════════════════════════════════════════════════
+const ALL_FIXTURES = [
+  {date:"2026-06-11",utc:"2026-06-11T19:00:00Z",grp:"A",t1:"Mexico",f1:"🇲🇽",t2:"South Africa",f2:"🇿🇦",city:"Mexico City"},
+  {date:"2026-06-12",utc:"2026-06-12T02:00:00Z",grp:"A",t1:"Rep. of Korea",f1:"🇰🇷",t2:"Czech Rep.",f2:"🇨🇿",city:"Guadalajara"},
+  {date:"2026-06-12",utc:"2026-06-12T19:00:00Z",grp:"B",t1:"Canada",f1:"🇨🇦",t2:"Bosnia/Herzeg.",f2:"🇧🇦",city:"Toronto"},
+  {date:"2026-06-13",utc:"2026-06-13T01:00:00Z",grp:"D",t1:"USA",f1:"🇺🇸",t2:"Paraguay",f2:"🇵🇾",city:"Los Angeles"},
+  {date:"2026-06-13",utc:"2026-06-13T19:00:00Z",grp:"B",t1:"Qatar",f1:"🇶🇦",t2:"Switzerland",f2:"🇨🇭",city:"San Francisco Bay Area"},
+  {date:"2026-06-13",utc:"2026-06-13T22:00:00Z",grp:"C",t1:"Brazil",f1:"🇧🇷",t2:"Morocco",f2:"🇲🇦",city:"New York New Jersey"},
+  {date:"2026-06-14",utc:"2026-06-14T01:00:00Z",grp:"C",t1:"Haiti",f1:"🇭🇹",t2:"Scotland",f2:"🏴󠁧󠁢󠁳󠁣󠁴󠁿",city:"Boston"},
+  {date:"2026-06-14",utc:"2026-06-14T04:00:00Z",grp:"D",t1:"Australia",f1:"🇦🇺",t2:"Turkey",f2:"🏳",city:"Vancouver"},
+  {date:"2026-06-14",utc:"2026-06-14T17:00:00Z",grp:"E",t1:"Germany",f1:"🇩🇪",t2:"Curaçao",f2:"🏳",city:"Houston"},
+  {date:"2026-06-14",utc:"2026-06-14T20:00:00Z",grp:"F",t1:"Netherlands",f1:"🇳🇱",t2:"Japan",f2:"🇯🇵",city:"Dallas"},
+  {date:"2026-06-15",utc:"2026-06-14T23:00:00Z",grp:"E",t1:"Ivory Coast",f1:"🇨🇮",t2:"Ecuador",f2:"🇪🇨",city:"Philadelphia"},
+  {date:"2026-06-15",utc:"2026-06-15T02:00:00Z",grp:"F",t1:"Sweden",f1:"🇸🇪",t2:"Tunisia",f2:"🇹🇳",city:"Monterrey"},
+  {date:"2026-06-15",utc:"2026-06-15T16:00:00Z",grp:"H",t1:"Spain",f1:"🇪🇸",t2:"Cape Verde",f2:"🇨🇻",city:"Atlanta"},
+  {date:"2026-06-15",utc:"2026-06-15T19:00:00Z",grp:"G",t1:"Belgium",f1:"🇧🇪",t2:"Egypt",f2:"🇪🇬",city:"Seattle"},
+  {date:"2026-06-15",utc:"2026-06-15T22:00:00Z",grp:"H",t1:"Saudi Arabia",f1:"🇸🇦",t2:"Uruguay",f2:"🇺🇾",city:"Miami"},
+  {date:"2026-06-16",utc:"2026-06-16T01:00:00Z",grp:"G",t1:"IR Iran",f1:"🇮🇷",t2:"New Zealand",f2:"🇳🇿",city:"Los Angeles"},
+  {date:"2026-06-16",utc:"2026-06-16T19:00:00Z",grp:"I",t1:"France",f1:"🇫🇷",t2:"Senegal",f2:"🇸🇳",city:"New York New Jersey"},
+  {date:"2026-06-16",utc:"2026-06-16T22:00:00Z",grp:"I",t1:"Iraq",f1:"🇮🇶",t2:"Norway",f2:"🇳🇴",city:"Boston"},
+  {date:"2026-06-17",utc:"2026-06-17T01:00:00Z",grp:"J",t1:"Argentina",f1:"🇦🇷",t2:"Algeria",f2:"🇩🇿",city:"Kansas City"},
+  {date:"2026-06-17",utc:"2026-06-17T04:00:00Z",grp:"J",t1:"Austria",f1:"🇦🇹",t2:"Jordan",f2:"🇯🇴",city:"San Francisco Bay Area"},
+  {date:"2026-06-17",utc:"2026-06-17T17:00:00Z",grp:"K",t1:"Portugal",f1:"🇵🇹",t2:"DR Congo",f2:"🇨🇩",city:"Houston"},
+  {date:"2026-06-17",utc:"2026-06-17T20:00:00Z",grp:"L",t1:"England",f1:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",t2:"Croatia",f2:"🇭🇷",city:"Dallas"},
+  {date:"2026-06-18",utc:"2026-06-17T23:00:00Z",grp:"L",t1:"Ghana",f1:"🇬🇭",t2:"Panama",f2:"🇵🇦",city:"Toronto"},
+  {date:"2026-06-18",utc:"2026-06-18T02:00:00Z",grp:"K",t1:"Uzbekistan",f1:"🇺🇿",t2:"Colombia",f2:"🇨🇴",city:"Mexico City"},
+  {date:"2026-06-18",utc:"2026-06-18T16:00:00Z",grp:"A",t1:"Czech Rep.",f1:"🇨🇿",t2:"South Africa",f2:"🇿🇦",city:"Atlanta"},
+  {date:"2026-06-18",utc:"2026-06-18T19:00:00Z",grp:"B",t1:"Switzerland",f1:"🇨🇭",t2:"Bosnia/Herzeg.",f2:"🇧🇦",city:"Los Angeles"},
+  {date:"2026-06-18",utc:"2026-06-18T22:00:00Z",grp:"B",t1:"Canada",f1:"🇨🇦",t2:"Qatar",f2:"🇶🇦",city:"Vancouver"},
+  {date:"2026-06-19",utc:"2026-06-19T01:00:00Z",grp:"A",t1:"Mexico",f1:"🇲🇽",t2:"Rep. of Korea",f2:"🇰🇷",city:"Guadalajara"},
+  {date:"2026-06-19",utc:"2026-06-19T19:00:00Z",grp:"D",t1:"USA",f1:"🇺🇸",t2:"Australia",f2:"🇦🇺",city:"Seattle"},
+  {date:"2026-06-19",utc:"2026-06-19T22:00:00Z",grp:"C",t1:"Scotland",f1:"🏴󠁧󠁢󠁳󠁣󠁴󠁿",t2:"Morocco",f2:"🇲🇦",city:"Boston"},
+  {date:"2026-06-20",utc:"2026-06-20T00:30:00Z",grp:"C",t1:"Brazil",f1:"🇧🇷",t2:"Haiti",f2:"🇭🇹",city:"Philadelphia"},
+  {date:"2026-06-20",utc:"2026-06-20T03:00:00Z",grp:"D",t1:"Turkey",f1:"🇹🇷",t2:"Paraguay",f2:"🇵🇾",city:"San Francisco Bay Area"},
+  {date:"2026-06-20",utc:"2026-06-20T17:00:00Z",grp:"F",t1:"Netherlands",f1:"🇳🇱",t2:"Sweden",f2:"🇸🇪",city:"Houston"},
+  {date:"2026-06-20",utc:"2026-06-20T20:00:00Z",grp:"E",t1:"Germany",f1:"🇩🇪",t2:"Ivory Coast",f2:"🇨🇮",city:"Toronto"},
+  {date:"2026-06-21",utc:"2026-06-21T00:00:00Z",grp:"E",t1:"Ecuador",f1:"🇪🇨",t2:"Curaçao",f2:"🏳",city:"Kansas City"},
+  {date:"2026-06-21",utc:"2026-06-21T04:00:00Z",grp:"F",t1:"Tunisia",f1:"🇹🇳",t2:"Japan",f2:"🇯🇵",city:"Monterrey"},
+  {date:"2026-06-21",utc:"2026-06-21T16:00:00Z",grp:"H",t1:"Spain",f1:"🇪🇸",t2:"Saudi Arabia",f2:"🇸🇦",city:"Atlanta"},
+  {date:"2026-06-21",utc:"2026-06-21T19:00:00Z",grp:"G",t1:"Belgium",f1:"🇧🇪",t2:"IR Iran",f2:"🇮🇷",city:"Los Angeles"},
+  {date:"2026-06-21",utc:"2026-06-21T22:00:00Z",grp:"H",t1:"Uruguay",f1:"🇺🇾",t2:"Cape Verde",f2:"🇨🇻",city:"Miami"},
+  {date:"2026-06-22",utc:"2026-06-22T01:00:00Z",grp:"G",t1:"New Zealand",f1:"🇳🇿",t2:"Egypt",f2:"🇪🇬",city:"Vancouver"},
+  {date:"2026-06-22",utc:"2026-06-22T17:00:00Z",grp:"J",t1:"Argentina",f1:"🇦🇷",t2:"Austria",f2:"🇦🇹",city:"Dallas"},
+  {date:"2026-06-22",utc:"2026-06-22T21:00:00Z",grp:"I",t1:"France",f1:"🇫🇷",t2:"Iraq",f2:"🇮🇶",city:"Philadelphia"},
+  {date:"2026-06-23",utc:"2026-06-23T00:00:00Z",grp:"I",t1:"Norway",f1:"🇳🇴",t2:"Senegal",f2:"🇸🇳",city:"New York New Jersey"},
+  {date:"2026-06-23",utc:"2026-06-23T03:00:00Z",grp:"J",t1:"Jordan",f1:"🇯🇴",t2:"Algeria",f2:"🇩🇿",city:"San Francisco Bay Area"},
+  {date:"2026-06-23",utc:"2026-06-23T17:00:00Z",grp:"K",t1:"Portugal",f1:"🇵🇹",t2:"Uzbekistan",f2:"🇺🇿",city:"Houston"},
+  {date:"2026-06-23",utc:"2026-06-23T20:00:00Z",grp:"L",t1:"England",f1:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",t2:"Ghana",f2:"🇬🇭",city:"Boston"},
+  {date:"2026-06-24",utc:"2026-06-23T23:00:00Z",grp:"L",t1:"Panama",f1:"🇵🇦",t2:"Croatia",f2:"🇭🇷",city:"Toronto"},
+  {date:"2026-06-24",utc:"2026-06-24T02:00:00Z",grp:"K",t1:"Colombia",f1:"🇨🇴",t2:"DR Congo",f2:"🇨🇩",city:"Guadalajara"},
+  {date:"2026-06-24",utc:"2026-06-24T19:00:00Z",grp:"B",t1:"Switzerland",f1:"🇨🇭",t2:"Canada",f2:"🇨🇦",city:"Vancouver"},
+  {date:"2026-06-24",utc:"2026-06-24T19:00:00Z",grp:"B",t1:"Bosnia/Herzeg.",f1:"🇧🇦",t2:"Qatar",f2:"🇶🇦",city:"Seattle"},
+  {date:"2026-06-24",utc:"2026-06-24T22:00:00Z",grp:"C",t1:"Morocco",f1:"🇲🇦",t2:"Haiti",f2:"🇭🇹",city:"Atlanta"},
+  {date:"2026-06-24",utc:"2026-06-24T22:00:00Z",grp:"C",t1:"Scotland",f1:"🏴󠁧󠁢󠁳󠁣󠁴󠁿",t2:"Brazil",f2:"🇧🇷",city:"Miami"},
+  {date:"2026-06-25",utc:"2026-06-25T01:00:00Z",grp:"A",t1:"South Africa",f1:"🇿🇦",t2:"Rep. of Korea",f2:"🇰🇷",city:"Monterrey"},
+  {date:"2026-06-25",utc:"2026-06-25T01:00:00Z",grp:"A",t1:"Czech Rep.",f1:"🇨🇿",t2:"Mexico",f2:"🇲🇽",city:"Mexico City"},
+  {date:"2026-06-25",utc:"2026-06-25T20:00:00Z",grp:"E",t1:"Curaçao",f1:"🏳",t2:"Ivory Coast",f2:"🇨🇮",city:"Philadelphia"},
+  {date:"2026-06-25",utc:"2026-06-25T20:00:00Z",grp:"E",t1:"Ecuador",f1:"🇪🇨",t2:"Germany",f2:"🇩🇪",city:"New York New Jersey"},
+  {date:"2026-06-26",utc:"2026-06-25T23:00:00Z",grp:"F",t1:"Tunisia",f1:"🇹🇳",t2:"Netherlands",f2:"🇳🇱",city:"Kansas City"},
+  {date:"2026-06-26",utc:"2026-06-25T23:00:00Z",grp:"F",t1:"Japan",f1:"🇯🇵",t2:"Sweden",f2:"🇸🇪",city:"Dallas"},
+  {date:"2026-06-26",utc:"2026-06-26T02:00:00Z",grp:"D",t1:"Paraguay",f1:"🇵🇾",t2:"Australia",f2:"🇦🇺",city:"San Francisco Bay Area"},
+  {date:"2026-06-26",utc:"2026-06-26T02:00:00Z",grp:"D",t1:"Turkey",f1:"🇹🇷",t2:"USA",f2:"🇺🇸",city:"Los Angeles"},
+  {date:"2026-06-26",utc:"2026-06-26T19:00:00Z",grp:"I",t1:"Norway",f1:"🇳🇴",t2:"France",f2:"🇫🇷",city:"Boston"},
+  {date:"2026-06-26",utc:"2026-06-26T19:00:00Z",grp:"I",t1:"Senegal",f1:"🇸🇳",t2:"Iraq",f2:"🇮🇶",city:"Toronto"},
+  {date:"2026-06-27",utc:"2026-06-27T00:00:00Z",grp:"H",t1:"Cape Verde",f1:"🇨🇻",t2:"Saudi Arabia",f2:"🇸🇦",city:"Houston"},
+  {date:"2026-06-27",utc:"2026-06-27T00:00:00Z",grp:"H",t1:"Uruguay",f1:"🇺🇾",t2:"Spain",f2:"🇪🇸",city:"Guadalajara"},
+  {date:"2026-06-27",utc:"2026-06-27T03:00:00Z",grp:"G",t1:"Egypt",f1:"🇪🇬",t2:"IR Iran",f2:"🇮🇷",city:"Seattle"},
+  {date:"2026-06-27",utc:"2026-06-27T03:00:00Z",grp:"G",t1:"New Zealand",f1:"🇳🇿",t2:"Belgium",f2:"🇧🇪",city:"Vancouver"},
+  {date:"2026-06-27",utc:"2026-06-27T21:00:00Z",grp:"L",t1:"Croatia",f1:"🇭🇷",t2:"Ghana",f2:"🇬🇭",city:"Philadelphia"},
+  {date:"2026-06-27",utc:"2026-06-27T21:00:00Z",grp:"L",t1:"Panama",f1:"🇵🇦",t2:"England",f2:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",city:"New York New Jersey"},
+  {date:"2026-06-28",utc:"2026-06-27T23:30:00Z",grp:"K",t1:"Colombia",f1:"🇨🇴",t2:"Portugal",f2:"🇵🇹",city:"Miami"},
+  {date:"2026-06-28",utc:"2026-06-27T23:30:00Z",grp:"K",t1:"DR Congo",f1:"🇨🇩",t2:"Uzbekistan",f2:"🇺🇿",city:"Atlanta"},
+  {date:"2026-06-28",utc:"2026-06-28T02:00:00Z",grp:"J",t1:"Algeria",f1:"🇩🇿",t2:"Austria",f2:"🇦🇹",city:"Kansas City"},
+  {date:"2026-06-28",utc:"2026-06-28T02:00:00Z",grp:"J",t1:"Jordan",f1:"🇯🇴",t2:"Argentina",f2:"🇦🇷",city:"Dallas"}
+];
+
+// Default group standings (all 0-0-0 until API returns real data)
+const DEFAULT_GROUPS = {
+  A:["Mexico","South Africa","Rep. of Korea","Czech Rep."],
+  B:["Canada","Bosnia/Herzeg.","Qatar","Switzerland"],
+  C:["Brazil","Morocco","Haiti","Scotland"],
+  D:["USA","Paraguay","Australia","Turkey"],
+  E:["Germany","Ivory Coast","Ecuador","Curaçao"],
+  F:["Netherlands","Japan","Sweden","Tunisia"],
+  G:["Belgium","IR Iran","New Zealand","Egypt"],
+  H:["Spain","Uruguay","Saudi Arabia","Cape Verde"],
+  I:["France","Senegal","Iraq","Norway"],
+  J:["Argentina","Algeria","Austria","Jordan"],
+  K:["Portugal","DR Congo","Uzbekistan","Colombia"],
+  L:["England","Croatia","Ghana","Panama"],
+};
+
+const FLAGS={
+  Mexico:'🇲🇽','South Africa':'🇿🇦','Rep. of Korea':'🇰🇷','Czech Rep.':'🇨🇿',
+  Canada:'🇨🇦','Bosnia/Herzeg.':'🇧🇦',Qatar:'🇶🇦',Switzerland:'🇨🇭',
+  Brazil:'🇧🇷',Morocco:'🇲🇦',Haiti:'🇭🇹','Scotland':'🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+  USA:'🇺🇸',Paraguay:'🇵🇾',Australia:'🇦🇺',Turkey:'🇹🇷',
+  Germany:'🇩🇪','Ivory Coast':'🇨🇮',Ecuador:'🇪🇨','Curaçao':'🏳',
+  Netherlands:'🇳🇱',Japan:'🇯🇵',Tunisia:'🇹🇳',Sweden:'🇸🇪',
+  Belgium:'🇧🇪',Egypt:'🇪🇬','IR Iran':'🇮🇷','New Zealand':'🇳🇿',
+  Spain:'🇪🇸','Cape Verde':'🇨🇻','Saudi Arabia':'🇸🇦',Uruguay:'🇺🇾',
+  France:'🇫🇷',Senegal:'🇸🇳',Iraq:'🇮🇶',Norway:'🇳🇴',
+  Argentina:'🇦🇷',Algeria:'🇩🇿',Austria:'🇦🇹',Jordan:'🇯🇴',
+  Ghana:'🇬🇭',Panama:'🇵🇦',Portugal:'🇵🇹','DR Congo':'🇨🇩',
+  Uzbekistan:'🇺🇿',Colombia:'🇨🇴',England:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',Croatia:'🇭🇷',
+  Sweden:'🇸🇪','DR Congo':'🇨🇩',Iraq:'🇮🇶','Czech Rep.':'🇨🇿','Bosnia/Herzeg.':'🇧🇦',
+};
+const getFlag = n => FLAGS[n]||'🏳';
+
+// ═══════════════════════════════════════════════════════════
+// DATES & UTILS
+// ═══════════════════════════════════════════════════════════
+const TODAY   = new Date().toISOString().split('T')[0];
+const MS_DAY  = 86400000;
+
+function addDays(dateStr, n) {
+  const d = new Date(dateStr); d.setDate(d.getDate()+n);
+  return d.toISOString().split('T')[0];
+}
+
+function fmtDate(dateStr) {
+  return new Date(dateStr).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+}
+
+function fmtTime(isoString) {
+  return new Date(isoString).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+
+// ═══════════════════════════════════════════════════════════
+// API CALLS
+// ═══════════════════════════════════════════════════════════
+async function wcFetch(path) {
+  const r = await fetch(`${FBALL_API}${path}`, {headers:HEADERS});
+  const d = await r.json();
+  return d.response||[];
+}
+
+// ═══════════════════════════════════════════════════════════
+// MATCH STRIP — Recent · Live · Next
+// ═══════════════════════════════════════════════════════════
+async function loadMatchStrip() {
+  try {
+    const [liveData, lastData, nextData] = await Promise.allSettled([
+      wcFetch(`/fixtures?live=all&league=${WC_LEAGUE}&season=${WC_SEASON}`),
+      wcFetch(`/fixtures?league=${WC_LEAGUE}&season=${WC_SEASON}&status=FT&last=1`),
+      wcFetch(`/fixtures?league=${WC_LEAGUE}&season=${WC_SEASON}&status=NS&next=1`),
+    ]);
+
+    const live = liveData.status==='fulfilled' ? liveData.value : [];
+    const last = lastData.status==='fulfilled' ? lastData.value : [];
+    const next = nextData.status==='fulfilled' ? nextData.value : [];
+
+    const strip = document.getElementById('match-strip');
+    strip.innerHTML = `
+      ${renderStripCell(last[0],'recent','Last Result')}
+      <div class="strip-divider"></div>
+      ${renderStripCell(live[0],'live','Live Now')}
+      <div class="strip-divider"></div>
+      ${renderStripCell(next[0],'next','Next Match')}
+    `;
+    if(typeof twemoji!=='undefined') twemoji.parse(strip,{folder:'svg',ext:'.svg'});
+
+    // Refresh every 60s if live
+    if(live.length>0) setTimeout(loadMatchStrip, 60000);
+    else setTimeout(loadMatchStrip, 300000);
+  } catch(e) {
+    console.error('Strip error:', e);
+    renderStripFallback();
+  }
+}
+
+function renderStripCell(fx, type, label) {
+  if(!fx) {
+    // Fallback: find from local fixtures
+    if(type==='next') {
+      const upcoming = ALL_FIXTURES.filter(f=>f.date>=TODAY);
+      const f = upcoming[0];
+      if(f) return `
+        <div class="match-cell">
+          <div class="mc-label next">${label}</div>
+          <div class="mc-meta mc-group">Group ${f.grp}</div>
+          <div class="mc-teams">
+            <div class="mc-team"><div class="mc-flag">${f.f1}</div><div class="mc-name">${f.t1}</div></div>
+            <div class="mc-score upcoming" style="font-size:14px;color:var(--gray);">VS</div>
+            <div class="mc-team"><div class="mc-flag">${f.f2}</div><div class="mc-name">${f.t2}</div></div>
+          </div>
+          <div class="mc-meta">${fmtDate(f.date)}</div>
+          ${renderCountdown(f.utc||f.date+'T19:00:00Z')}
+        </div>`;
+    }
+    return `<div class="match-cell"><div class="mc-label ${type}">${label}</div><div style="color:var(--gray);font-size:11px;padding:16px 0;">No data available</div></div>`;
+  }
+
+  const h=fx.teams.home, a=fx.teams.away, s=fx.goals, st=fx.fixture.status;
+  const isLive = type==='live';
+  const isNext = type==='next';
+  const round = fx.league?.round||'Group Stage';
+
+  return `
+    <div class="match-cell">
+      <div class="mc-label ${type}">${label}${isLive?` · ${st.elapsed||0}'`:''}</div>
+      <div class="mc-meta mc-group">${round}</div>
+      <div class="mc-teams">
+        <div class="mc-team">
+          <div class="mc-flag">${getFlag(h.name)}</div>
+          <div class="mc-name">${h.name}</div>
+        </div>
+        ${isNext
+          ? `<div style="text-align:center;"><div style="font-size:11px;color:var(--gray);margin-bottom:4px;">${fmtTime(fx.fixture.date)}</div><div style="font-size:10px;color:var(--gray-dim);">${fmtDate(fx.fixture.date)}</div></div>`
+          : `<div class="mc-score ${isLive?'live-score':'final'}">${s.home??0} – ${s.away??0}</div>`
+        }
+        <div class="mc-team" style="align-items:flex-end;">
+          <div class="mc-flag">${getFlag(a.name)}</div>
+          <div class="mc-name">${a.name}</div>
+        </div>
+      </div>
+      ${isNext ? renderCountdown(fx.fixture.date) : ''}
+      ${isLive ? `<div class="mc-meta" style="color:var(--orange);">● LIVE · ${st.elapsed}'</div>` : ''}
+      ${type==='recent' ? `<div class="mc-meta">Full Time · ${fmtDate(fx.fixture.date)}</div>` : ''}
+    </div>`;
+}
+
+function renderCountdown(utcStr) {
+  if(!utcStr) return '';
+  // Parse as UTC (Z suffix ensures correct timezone handling)
+  const target = new Date(utcStr).getTime();
+  const now = Date.now();
+  const diff = target - now;
+  if(diff<=0) return '';
+  const days = Math.floor(diff/MS_DAY);
+  const hrs  = Math.floor((diff%MS_DAY)/3600000);
+  const mins = Math.floor((diff%3600000)/60000);
+  // Show kickoff in visitor's local time
+  const localTime = new Date(utcStr).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const localDate = new Date(utcStr).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
+  return `<div class="countdown">
+    ${days>0?`<div class="cd-unit"><div class="cd-num">${days}</div><div class="cd-lbl">days</div></div>`:''}
+    <div class="cd-unit"><div class="cd-num">${hrs}</div><div class="cd-lbl">hrs</div></div>
+    <div class="cd-unit"><div class="cd-num">${mins}</div><div class="cd-lbl">mins</div></div>
+  </div>
+  <div style="font-size:9px;color:var(--green);text-align:center;margin-top:4px;letter-spacing:.5px;">
+    Kicks off ${localTime} your time · ${localDate}
+  </div>`;
+}
+
+function renderStripFallback() {
+  const strip = document.getElementById('match-strip');
+  // Use local fixture data
+  const past = ALL_FIXTURES.filter(f=>f.date<TODAY);
+  const todays = ALL_FIXTURES.filter(f=>f.date===TODAY);
+  const future = ALL_FIXTURES.filter(f=>f.date>TODAY);
+
+  const last = past[past.length-1];
+  const live = todays[0];
+  const next = future[0]||todays[todays.length-1];
+
+  strip.innerHTML = `
+    ${last?`<div class="match-cell">
+      <div class="mc-label recent">Last Result</div>
+      <div class="mc-meta mc-group">Group ${last.grp}</div>
+      <div class="mc-teams">
+        <div class="mc-team"><div class="mc-flag">${last.f1}</div><div class="mc-name">${last.t1}</div></div>
+        <div class="mc-score final">— – —</div>
+        <div class="mc-team" style="align-items:flex-end;"><div class="mc-flag">${last.f2}</div><div class="mc-name">${last.t2}</div></div>
+      </div>
+      <div class="mc-meta">Full Time · ${fmtDate(last.date)}</div>
+    </div>`:'<div class="match-cell"><div class="mc-label recent">Last Result</div><div style="color:var(--gray);font-size:11px;padding:12px 0;">Tournament not started</div></div>'}
+    <div class="strip-divider"></div>
+    ${live?`<div class="match-cell">
+      <div class="mc-label live">Live Today</div>
+      <div class="mc-meta mc-group">Group ${live.grp} · Today</div>
+      <div class="mc-teams">
+        <div class="mc-team"><div class="mc-flag">${live.f1}</div><div class="mc-name">${live.t1}</div></div>
+        <div class="mc-score live-score">VS</div>
+        <div class="mc-team" style="align-items:flex-end;"><div class="mc-flag">${live.f2}</div><div class="mc-name">${live.t2}</div></div>
+      </div>
+    </div>`:'<div class="match-cell"><div class="mc-label live">Live Now</div><div style="color:var(--gray);font-size:11px;padding:12px 0;">No match currently live</div></div>'}
+    <div class="strip-divider"></div>
+    ${next?`<div class="match-cell">
+      <div class="mc-label next">Next Match</div>
+      <div class="mc-meta mc-group">Group ${next.grp}</div>
+      <div class="mc-teams">
+        <div class="mc-team"><div class="mc-flag">${next.f1}</div><div class="mc-name">${next.t1}</div></div>
+        <div style="text-align:center;"><div style="font-size:11px;color:var(--gray);">VS</div></div>
+        <div class="mc-team" style="align-items:flex-end;"><div class="mc-flag">${next.f2}</div><div class="mc-name">${next.t2}</div></div>
+      </div>
+      <div class="mc-meta">${fmtDate(next.date)}</div>
+      ${renderCountdown(next.utc||next.date+'T19:00:00Z')}
+    </div>`:''}
+  `;
+  if(typeof twemoji!=='undefined') twemoji.parse(strip,{folder:'svg',ext:'.svg'});
+  if(typeof twemoji!=='undefined') twemoji.parse(document.body,{folder:'svg',ext:'.svg'});
+}
+
+// ═══════════════════════════════════════════════════════════
+// FIXTURES SECTION — 3 days window
+// ═══════════════════════════════════════════════════════════
+let daysShown = 0;
+
+function getUniqueDates() {
+  return [...new Set(ALL_FIXTURES.map(f=>f.date))].sort();
+}
+
+function buildFixturesSection(apiFixtures=[]) {
+  const allDates = getUniqueDates();
+  // Find today's index or closest upcoming
+  let todayIdx = allDates.indexOf(TODAY);
+  if(todayIdx===-1) {
+    // Find first date >= today
+    todayIdx = allDates.findIndex(d=>d>=TODAY);
+    if(todayIdx===-1) todayIdx = allDates.length-1;
+  }
+  // Show: 1 day before + today + 1 day after = 3 days
+  const startIdx = Math.max(0, todayIdx-1);
+  const endIdx   = Math.min(allDates.length-1, startIdx+2);
+  daysShown = endIdx+1;
+
+  const wrap = document.getElementById('fixtures-wrap');
+  wrap.innerHTML = '';
+
+  for(let i=startIdx; i<=endIdx; i++) {
+    const d = allDates[i];
+    const matches = ALL_FIXTURES.filter(f=>f.date===d);
+    wrap.appendChild(buildDayBlock(d, matches, apiFixtures));
+  }
+
+  // Show "more days" button if there are more dates
+  if(endIdx < allDates.length-1) {
+    document.getElementById('show-more-btn').style.display='block';
+  }
+  if(typeof twemoji!=='undefined') twemoji.parse(wrap,{folder:'svg',ext:'.svg'});
+}
+
+function buildDayBlock(dateStr, matches, apiFixtures) {
+  const isToday    = dateStr===TODAY;
+  const isYesterday = dateStr===addDays(TODAY,-1);
+  const isTomorrow  = dateStr===addDays(TODAY,1);
+
+  let badgeHtml = '';
+  if(isToday) badgeHtml='<span class="day-badge today-badge">TODAY</span>';
+  else if(isYesterday) badgeHtml='<span class="day-badge yesterday-badge">YESTERDAY</span>';
+  else if(isTomorrow) badgeHtml='<span class="day-badge tomorrow-badge">TOMORROW</span>';
+  else badgeHtml=`<span class="upcoming-badge">${fmtDate(dateStr)}</span>`;
+
+  const div = document.createElement('div');
+  div.className='day-block';
+
+  const dayName = new Date(dateStr).toLocaleDateString('en-GB',{weekday:'long'});
+
+  div.innerHTML = `
+    <div class="day-header">
+      <span class="day-date">${dayName.toUpperCase()}, ${fmtDate(dateStr)}</span>
+      ${badgeHtml}
+    </div>
+    ${matches.map(m => {
+      // Try to find real score from API
+      const apiFx = apiFixtures.find(f =>
+        f.teams?.home?.name===m.t1 || f.teams?.away?.name===m.t1 ||
+        f.teams?.home?.name===m.t2 || f.teams?.away?.name===m.t2
+      );
+      const hasScore = apiFx && apiFx.goals;
+      const isLive = apiFx && ['1H','HT','2H','ET','P'].includes(apiFx.fixture?.status?.short);
+      const isDone = apiFx && apiFx.fixture?.status?.short==='FT';
+      const isToday = dateStr===TODAY;
+
+      let scoreHtml;
+      if(isLive) scoreHtml=`<div class="fr-score live">${apiFx.goals.home??0} – ${apiFx.goals.away??0}</div>`;
+      else if(isDone) scoreHtml=`<div class="fr-score">${apiFx.goals.home} – ${apiFx.goals.away}</div>`;
+      else if(isToday) scoreHtml=`<div class="fr-score upcoming">VS</div>`;
+      else scoreHtml=`<div class="fr-score upcoming">vs</div>`;
+
+      return `
+        <div class="fixture-row${isToday?' today-match':''}">
+          <span class="fr-group">${m.grp}</span>
+          <div class="fr-teams">
+            <div class="fr-team">
+              <span class="fr-flag">${m.f1}</span>
+              <span class="fr-name">${m.t1}</span>
+            </div>
+            ${scoreHtml}
+            <div class="fr-team right">
+              <span class="fr-name">${m.t2}</span>
+              <span class="fr-flag">${m.f2}</span>
+            </div>
+          </div>
+          ${isLive?'<div class="fr-status"><div class="fr-live-dot"></div></div>':''}
+        </div>`;
+    }).join('')}
+  `;
+  return div;
+}
+
+function showMoreDays() {
+  const allDates = getUniqueDates();
+  const wrap = document.getElementById('fixtures-wrap');
+  const nextEnd = Math.min(allDates.length-1, daysShown+2);
+
+  for(let i=daysShown; i<=nextEnd; i++) {
+    const d = allDates[i];
+    const matches = ALL_FIXTURES.filter(f=>f.date===d);
+    wrap.appendChild(buildDayBlock(d, matches, []));
+  }
+  daysShown = nextEnd+1;
+
+  if(daysShown>=allDates.length) {
+    document.getElementById('show-more-btn').style.display='none';
+  }
+  if(typeof twemoji!=='undefined') twemoji.parse(wrap,{folder:'svg',ext:'.svg'});
+}
+
+// ═══════════════════════════════════════════════════════════
+// LIVE GROUP STANDINGS
+// ═══════════════════════════════════════════════════════════
+async function loadStandings() {
+  try {
+    const data = await wcFetch(`/standings?league=${WC_LEAGUE}&season=${WC_SEASON}`);
+    const groups = data[0]?.league?.standings || [];
+    if(groups.length===0) throw new Error('no standings');
+    renderStandings(groups);
+  } catch(e) {
+    console.error('Standings error:', e);
+    renderDefaultStandings();
+  }
+}
+
+function renderStandings(groups) {
+  const grid = document.getElementById('standings-grid');
+  grid.innerHTML = groups.map(group => {
+    const gName = group[0]?.group||'Group';
+    return `
+      <div class="group-table">
+        <div class="gt-header">
+          <span class="gt-name">${gName}</span>
+          <span class="gt-status">P W D L</span>
+        </div>
+        <table class="gt-table">
+          <thead><tr>
+            <th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th>
+            <th>GF</th><th>GA</th><th>GD</th><th>Pts</th>
+          </tr></thead>
+          <tbody>
+            ${group.map((t,i)=>`
+              <tr class="${i<2?'qualified':''}">
+                <td><div class="td-team">
+                  <span class="td-pos">${t.rank}</span>
+                  <span class="td-flag">${getFlag(t.team.name)}</span>
+                  <span class="td-name">${t.team.name}</span>
+                </div></td>
+                <td>${t.all.played}</td>
+                <td>${t.all.win}</td>
+                <td>${t.all.draw}</td>
+                <td>${t.all.lose}</td>
+                <td>${t.all.goals?.for??0}</td>
+                <td>${t.all.goals?.against??0}</td>
+                <td>${t.goalsDiff>0?'+':''}${t.goalsDiff}</td>
+                <td class="td-pts">${t.points}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }).join('');
+  if(typeof twemoji!=='undefined') twemoji.parse(grid,{folder:'svg',ext:'.svg'});
+}
+
+function renderDefaultStandings() {
+  const grid = document.getElementById('standings-grid');
+  grid.innerHTML = Object.entries(DEFAULT_GROUPS).map(([letter, teams]) => `
+    <div class="group-table">
+      <div class="gt-header">
+        <span class="gt-name">Group ${letter}</span>
+        <span class="gt-status">Pre-Tournament</span>
+      </div>
+      <table class="gt-table">
+        <thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead>
+        <tbody>
+          ${teams.map((name,i)=>`
+            <tr>
+              <td><div class="td-team">
+                <span class="td-pos">${i+1}</span>
+                <span class="td-flag">${getFlag(name)}</span>
+                <span class="td-name">${name}</span>
+              </div></td>
+              <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+              <td class="td-pts">0</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`).join('');
+  if(typeof twemoji!=='undefined') twemoji.parse(grid,{folder:'svg',ext:'.svg'});
+}
+
+// ═══════════════════════════════════════════════════════════
+// YOUTUBE — TFE Episodes
+// ═══════════════════════════════════════════════════════════
+async function loadEpisodes() {
+  const grid = document.getElementById('ep-grid');
+  try {
+    const chanR = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${TFE_CH}&key=${YT_KEY}`);
+    const chanD = await chanR.json();
+    const uploadsId = chanD.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+    if(!uploadsId) throw new Error('no uploads');
+
+    const plR = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${uploadsId}&maxResults=6&key=${YT_KEY}`);
+    const plD = await plR.json();
+    const ids = (plD.items||[]).map(i=>i.snippet?.resourceId?.videoId).filter(Boolean).join(',');
+    if(!ids) throw new Error('no ids');
+
+    const vR = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=${ids}&key=${YT_KEY}`);
+    const vD = await vR.json();
+
+    const fmtDur = iso => {
+      if(!iso) return '';
+      const m=iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?/);
+      if(!m) return '';
+      const h=parseInt(m[1]||0),min=parseInt(m[2]||0);
+      return h>0?`${h}h ${min}m`:min>0?`${min} Mins`:'';
+    };
+
+    grid.innerHTML = (vD.items||[]).filter(v=>v.snippet&&v.snippet.title!=='Deleted video'&&v.snippet.title!=='Private video').slice(0,3).map(v => {
+      const sn=v.snippet||{}, cd=v.contentDetails||{};
+      const thumb=sn.thumbnails?.maxres?.url||sn.thumbnails?.high?.url||sn.thumbnails?.medium?.url||'';
+      const ytUrl=`https://www.youtube.com/watch?v=${v.id}`;
+      const dur=fmtDur(cd.duration);
+      return `
+        <div class="ep-card" onclick="window.open('${ytUrl}','_blank')">
+          <div class="ep-thumb" style="position:relative;">
+            ${thumb?`<img src="${thumb}" alt="${(sn.title||'').replace(/"/g,"'")}" loading="lazy">`
+              :`<div style="width:100%;height:100%;background:var(--bg-mid);display:flex;align-items:center;justify-content:center;">▶</div>`}
+            <div class="ep-platform">
+              <svg viewBox="0 0 24 24" fill="#FF0000" width="12" height="12"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+              <span style="color:#FF0000;font-size:8px;font-weight:700;">YouTube</span>
+            </div>
+          </div>
+          <div class="ep-body">
+            <div class="ep-tag">The Final Eight · World Cup</div>
+            <div class="ep-title">${sn.title||'Untitled'}</div>
+            <div class="ep-dur">${dur}</div>
+            <div class="ep-desc">${(sn.description||'').split('\n')[0]}</div>
+            <div class="ep-watch">Watch on YouTube ›</div>
+          </div>
+        </div>`;
+    }).join('');
+  } catch(e) {
+    console.error('YT error:',e);
+    grid.innerHTML=`<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--gray);">
+      <a href="https://www.youtube.com/@TheFinalEightMedia" target="_blank" style="color:var(--orange);">Watch on YouTube →</a>
+    </div>`;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// DATE-AWARE FALLBACK SYSTEM
+// Works entirely from local fixture data + user's clock
+// No API required to show relevant fixtures
+// ═══════════════════════════════════════════════════════════
+function getLocalMatchStatus(dateStr) {
+  if(dateStr < TODAY) return 'past';
+  if(dateStr === TODAY) return 'today';
+  return 'upcoming';
+}
+
+// Check if any match is currently live (for 5-min refresh trigger)
+function isAnyMatchLive() {
+  const now = Date.now();
+  const MS_120 = 120 * 60 * 1000;
+  return ALL_FIXTURES.some(f => {
+    const ko = new Date(f.utc||f.date+'T19:00:00Z').getTime();
+    return ko <= now && ko > now - MS_120;
+  });
+}
+
+// Check if a match starts within the next 30 minutes
+function isMatchImminent() {
+  const now = Date.now();
+  const MS_30 = 30 * 60 * 1000;
+  return ALL_FIXTURES.some(f => {
+    const ko = new Date(f.utc||f.date+'T19:00:00Z').getTime();
+    return ko > now && ko < now + MS_30;
+  });
+}
+
+function buildSmartMatchStrip() {
+  const now = Date.now();
+  const MS_120 = 120 * 60 * 1000; // 120 min window per match
+
+  // Find last completed match (kicked off > 120 mins ago)
+  const lastMatch = [...ALL_FIXTURES].reverse().find(f => {
+    const ko = new Date(f.utc||f.date+'T19:00:00Z').getTime();
+    return ko < now - MS_120;
+  }) || null;
+
+  // Find currently live match (kicked off in last 120 mins)
+  const todayMatch = ALL_FIXTURES.find(f => {
+    const ko = new Date(f.utc||f.date+'T19:00:00Z').getTime();
+    return ko <= now && ko > now - MS_120;
+  }) || null;
+
+  // Find next upcoming match
+  const nextMatch = ALL_FIXTURES.find(f => {
+    const ko = new Date(f.utc||f.date+'T19:00:00Z').getTime();
+    return ko > now;
+  }) || null;
+
+  const strip = document.getElementById('match-strip');
+  strip.innerHTML = `
+    <div class="match-cell">
+      <div class="mc-label recent">Last Result</div>
+      ${lastMatch ? `
+        <div class="mc-meta mc-group">Group ${lastMatch.grp} · ${fmtDate(lastMatch.date)}</div>
+        <div class="mc-teams">
+          <div class="mc-team"><div class="mc-flag">${lastMatch.f1}</div><div class="mc-name">${lastMatch.t1}</div></div>
+          <div class="mc-score final" style="font-size:20px;color:var(--gray);">—</div>
+          <div class="mc-team" style="align-items:flex-end;"><div class="mc-flag">${lastMatch.f2}</div><div class="mc-name">${lastMatch.t2}</div></div>
+        </div>
+        <div class="mc-meta">Full Time · ${fmtDate(lastMatch.date)}</div>
+      ` : '<div style="color:var(--gray);font-size:11px;padding:16px 0;">Tournament not started</div>'}
+    </div>
+    <div class="strip-divider"></div>
+    <div class="match-cell">
+      <div class="mc-label ${todayMatch?'live':'next'}">${todayMatch?'Today':'No Match Today'}</div>
+      ${todayMatch ? `
+        <div class="mc-meta mc-group">Group ${todayMatch.grp} · Today</div>
+        <div class="mc-teams">
+          <div class="mc-team"><div class="mc-flag">${todayMatch.f1}</div><div class="mc-name">${todayMatch.t1}</div></div>
+          <div class="mc-score live-score" style="font-size:20px;">vs</div>
+          <div class="mc-team" style="align-items:flex-end;"><div class="mc-flag">${todayMatch.f2}</div><div class="mc-name">${todayMatch.t2}</div></div>
+        </div>
+        <div class="mc-meta" style="color:var(--orange);">● Today · Check for live score</div>
+      ` : '<div style="color:var(--gray);font-size:11px;padding:16px 0;">No matches today</div>'}
+    </div>
+    <div class="strip-divider"></div>
+    <div class="match-cell">
+      <div class="mc-label next">Next Match</div>
+      ${nextMatch ? `
+        <div class="mc-meta mc-group">Group ${nextMatch.grp}</div>
+        <div class="mc-teams">
+          <div class="mc-team"><div class="mc-flag">${nextMatch.f1}</div><div class="mc-name">${nextMatch.t1}</div></div>
+          <div style="text-align:center;"><div style="font-size:11px;color:var(--gray);">VS</div></div>
+          <div class="mc-team" style="align-items:flex-end;"><div class="mc-flag">${nextMatch.f2}</div><div class="mc-name">${nextMatch.t2}</div></div>
+        </div>
+        <div class="mc-meta">${fmtDate(nextMatch.date)}</div>
+        ${renderCountdown(nextMatch.utc||nextMatch.date+'T19:00:00Z')}
+      ` : '<div style="color:var(--gray);font-size:11px;padding:16px 0;">No upcoming fixtures</div>'}
+    </div>
+  `;
+  if(typeof twemoji!=='undefined') twemoji.parse(strip,{folder:'svg',ext:'.svg'});
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT — load everything in parallel
+// API calls attempted; local data shown immediately as fallback
+// ═══════════════════════════════════════════════════════════
+async function init() {
+  // IMMEDIATELY show local data — no waiting for API
+  buildFixturesSection([]);
+  buildSmartMatchStrip();
+  renderDefaultStandings();
+
+  // Then try to enrich with live API data
+  loadMatchStrip().catch(() => buildSmartMatchStrip());
+  // Smart refresh: 5 mins if live/imminent, 30 mins otherwise
+  function scheduleRefresh() {
+    const interval = (isAnyMatchLive() || isMatchImminent()) ? 300000 : 1800000;
+    setTimeout(() => {
+      buildSmartMatchStrip();
+      loadMatchStrip().catch(() => {});
+      scheduleRefresh();
+    }, interval);
+  }
+  scheduleRefresh();
+
+  try {
+    const apiFixtures = await wcFetch(`/fixtures?league=${WC_LEAGUE}&season=${WC_SEASON}&from=${addDays(TODAY,-2)}&to=${addDays(TODAY,3)}`);
+    if(apiFixtures.length) buildFixturesSection(apiFixtures);
+  } catch(e) {
+    console.log('Using local fixture data — API unavailable');
+  }
+
+  loadStandings();
+  loadEpisodes();
+}
+
+init();
+document.addEventListener('DOMContentLoaded',()=>{if(typeof twemoji!=='undefined')twemoji.parse(document.body,{folder:'svg',ext:'.svg'});});
+document.addEventListener('DOMContentLoaded',()=>{if(typeof twemoji!=='undefined')twemoji.parse(document.body,{folder:'svg',ext:'.svg'});});
+</script>
+</body>
+</html>

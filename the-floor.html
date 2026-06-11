@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Floor — Fan Voice · The Final Eight</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#0D1B27;--bg-card:#111E2B;--bg-mid:#152232;--bg-light:#1A2D3E;--orange:#E8611A;--white:#FFFFFF;--offwhite:#D8E0E8;--gray:#7A8A99;--gray-dim:#3A4A5A;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.05);--gold:#FFD700;--green:#00875A;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit}
+img.emoji{height:1em;width:1em;vertical-align:-0.1em;display:inline-block;}
+
+nav{background:var(--bg);border-bottom:1px solid var(--border);height:50px;display:flex;align-items:center;padding:0 24px;position:sticky;top:0;z-index:100;}
+.nav-logo{display:flex;align-items:center;gap:8px;margin-right:auto;}
+.nav-logo svg{width:24px;height:30px}
+.nav-wm{display:flex;flex-direction:column;line-height:1;}
+.nav-wm .the{font-size:7px;font-weight:700;letter-spacing:3px;text-transform:uppercase;}
+.nav-wm .final{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;}
+.nav-wm .eight{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:var(--orange);}
+.nav-links{display:flex;gap:24px;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--offwhite);opacity:.75;transition:opacity .15s;}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--orange)}
+
+/* HERO */
+.page-hero{background:linear-gradient(160deg,#091828 0%,#0E1E2E 100%);border-bottom:1px solid var(--border);padding:48px 24px 36px;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 85% 50%,rgba(232,97,26,0.07) 0%,transparent 70%);}
+.ph-eyebrow{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.ph-eyebrow::before{content:'——';letter-spacing:-3px;opacity:.6;}
+.ph-title{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:.9;letter-spacing:1px;margin-bottom:10px;}
+.ph-title em{color:var(--orange);font-style:normal;}
+.ph-sub{font-size:13px;color:var(--gray);max-width:520px;}
+.ph-cta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;}
+.btn-fill{background:var(--orange);color:white;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:11px 20px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s;}
+.btn-fill:hover{background:#c94e0e;}
+.btn-outline{background:transparent;color:var(--offwhite);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:10px 20px;border:1px solid var(--gray-dim);cursor:pointer;transition:all .15s;}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange);}
+
+/* STATS ROW */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2);}
+.stat-cell{background:var(--bg-card);padding:18px 24px;text-align:center;}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--orange);line-height:1;margin-bottom:4px;}
+.stat-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);}
+
+/* SECTION */
+.section{padding:40px 24px;}
+.section+.section{border-top:1px solid var(--border);}
+.sec-eyebrow{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.sec-eyebrow::before{content:'——';letter-spacing:-3px;opacity:.6;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.5px;margin-bottom:24px;}
+.sec-title em{color:var(--orange);font-style:normal;}
+
+/* CHAMPION VOTES */
+.champion-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--border2);margin-bottom:24px;}
+.champ-card{background:var(--bg-card);padding:16px 14px;text-align:center;position:relative;transition:background .15s;}
+.champ-card:hover{background:var(--bg-mid);}
+.champ-card.leader{background:rgba(232,97,26,.08);border-top:2px solid var(--orange);}
+.champ-flag{font-size:26px;margin-bottom:6px;display:block;}
+.champ-name{font-size:11px;font-weight:600;color:var(--offwhite);margin-bottom:6px;}
+.champ-bar-wrap{height:3px;background:var(--gray-dim);border-radius:2px;margin-bottom:5px;}
+.champ-bar{height:100%;background:var(--orange);border-radius:2px;transition:width .6s;}
+.champ-pct{font-family:'Courier Prime',monospace;font-size:11px;color:var(--orange);font-weight:700;}
+.champ-votes{font-size:9px;color:var(--gray-dim);}
+.champ-rank{position:absolute;top:8px;right:8px;font-size:9px;font-weight:700;color:var(--gray-dim);}
+.champ-rank.gold{color:var(--gold);}
+
+/* GROUP HEAT MAP */
+.group-heat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border2);}
+.group-heat-card{background:var(--bg-card);padding:14px;}
+.ghc-name{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:10px;}
+.ghc-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border2);}
+.ghc-row:last-child{border-bottom:none;}
+.ghc-flag{font-size:13px;flex-shrink:0;}
+.ghc-team{font-size:11px;color:var(--offwhite);flex:1;}
+.ghc-bar-wrap{width:60px;height:4px;background:var(--gray-dim);border-radius:2px;}
+.ghc-bar{height:100%;background:var(--green);border-radius:2px;}
+.ghc-pct{font-size:10px;color:var(--gray);font-family:'Courier Prime',monospace;width:32px;text-align:right;}
+
+/* PREDICTIONS FEED */
+.feed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border2);}
+.feed-card{background:var(--bg-card);padding:20px;display:flex;flex-direction:column;gap:8px;}
+.fc-header{display:flex;align-items:center;justify-content:space-between;}
+.fc-fan{font-size:12px;font-weight:600;color:var(--white);}
+.fc-date{font-size:9px;color:var(--gray-dim);font-family:'Courier Prime',monospace;}
+.fc-supporting{font-size:10px;color:var(--orange);display:flex;align-items:center;gap:5px;}
+.fc-picks{display:flex;flex-direction:column;gap:5px;padding:10px 0;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2);}
+.fc-pick{display:flex;align-items:center;justify-content:space-between;}
+.fc-pick-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-dim);}
+.fc-pick-val{font-size:11px;font-weight:600;color:var(--offwhite);display:flex;align-items:center;gap:4px;}
+.fc-gb{font-size:11px;color:var(--gold);display:flex;align-items:center;gap:5px;}
+.fc-cta{font-size:10px;font-weight:600;color:var(--orange);letter-spacing:.5px;display:flex;align-items:center;gap:4px;}
+.fc-cta:hover{text-decoration:underline;}
+
+/* SUBMIT CTA BANNER */
+.submit-banner{background:var(--bg-card);border:1px solid rgba(232,97,26,.25);padding:32px 36px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin:24px 0;}
+.sb-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;margin-bottom:6px;}
+.sb-sub{font-size:12px;color:var(--gray);}
+
+/* MOBILE */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .stats-strip{grid-template-columns:repeat(2,1fr);}
+  .champion-grid{grid-template-columns:repeat(3,1fr);}
+  .group-heat-grid{grid-template-columns:repeat(2,1fr);}
+  .feed-grid{grid-template-columns:1fr;}
+  .submit-banner{grid-template-columns:1fr;}
+  .ph-title{font-size:36px;}
+}
+
+footer{background:var(--bg-card);border-top:1px solid var(--border);padding:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;color:var(--orange);opacity:.5;}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{font-size:11px;color:var(--gray);transition:color .15s;}
+.footer-links a:hover{color:var(--white);}
+.footer-copy{font-size:11px;color:var(--gray-dim);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 28 36" fill="none"><rect x="4" y="0" width="20" height="4" rx="1" fill="#E8611A"/><rect x="4" y="32" width="20" height="4" rx="1" fill="#E8611A"/><path d="M5 4H23C23 4 23 14 14 18C5 22 5 32 5 32" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M23 4C23 4 23 14 14 18C5 22 5 32 23 32" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/><ellipse cx="14" cy="29" rx="6" ry="2.5" fill="#E8611A"/><circle cx="14" cy="18" r="2.5" fill="#E8611A"/></svg>
+    <div class="nav-wm"><span class="the">The</span><span class="final">FINAL</span><span class="eight">EIGHT</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="the-eight.html">The Eight</a>
+    <a href="bracket.html">Bracket</a>
+    <a href="the-floor.html" class="active">The Floor</a>
+    <a href="ledger.html">Ledger</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-eyebrow">The Floor · Fan Voice</div>
+  <h1 class="ph-title">See What <em>Fans</em><br>Are Saying.</h1>
+  <p class="ph-sub">Real predictions from real fans. Who's picking your team? Who's calling the upset? The Floor aggregates every bracket submission so you can see exactly where the community stands.</p>
+  <div class="ph-cta">
+    <a href="bracket.html" class="btn-fill">Make Your Prediction →</a>
+    <a href="#champion-votes" class="btn-outline">See Fan Picks ↓</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip" id="stats-strip">
+  <div class="stat-cell"><div class="stat-val" id="stat-total">—</div><div class="stat-label">Total Predictions</div></div>
+  <div class="stat-cell"><div class="stat-val" id="stat-teams">48</div><div class="stat-label">Teams Represented</div></div>
+  <div class="stat-cell"><div class="stat-val" id="stat-top">—</div><div class="stat-label">Most Picked Champion</div></div>
+  <div class="stat-cell"><div class="stat-val" id="stat-upset">—</div><div class="stat-label">Biggest Upset Pick</div></div>
+</div>
+
+<!-- CHAMPION VOTES -->
+<section class="section" id="champion-votes">
+  <div class="sec-eyebrow">Fan Votes</div>
+  <h2 class="sec-title">Who Are Fans <em>Picking</em> to Win?</h2>
+  <div class="champion-grid" id="champion-grid">
+    <!-- Populated by JS from localStorage bracket data -->
+  </div>
+  <div id="no-preds-msg" style="display:none;padding:40px;text-align:center;background:var(--bg-card);border:1px dashed var(--border);">
+    <div style="font-size:28px;margin-bottom:10px;">🏆</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--offwhite);margin-bottom:6px;">No Predictions Yet</div>
+    <div style="font-size:12px;color:var(--gray);margin-bottom:16px;">Be the first to submit yours. The community picks will appear here as fans fill their brackets.</div>
+    <a href="bracket.html" class="btn-fill" style="display:inline-flex;">Make Your Prediction →</a>
+  </div>
+</section>
+
+<!-- GROUP WINNERS HEAT MAP -->
+<section class="section">
+  <div class="sec-eyebrow">Group Stage</div>
+  <h2 class="sec-title">Who Do Fans Think <em>Qualifies</em>?</h2>
+  <p style="font-size:12px;color:var(--gray);margin-bottom:24px;margin-top:-12px;">Percentage of fans picking each team to finish in the top 2 of their group.</p>
+  <div class="group-heat-grid" id="group-heat-grid">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- RECENT PREDICTIONS FEED -->
+<section class="section">
+  <div class="sec-eyebrow">Community Feed</div>
+  <h2 class="sec-title">Latest <em>Fan Predictions</em></h2>
+  <div class="feed-grid" id="feed-grid">
+    <!-- Populated by JS -->
+  </div>
+  <div class="submit-banner">
+    <div>
+      <div class="sb-title">Your Bracket isn't on The Floor yet.</div>
+      <div class="sb-sub">Fill your World Cup bracket and your picks will appear here for all fans to see. Who's winning it for you?</div>
+    </div>
+    <a href="bracket.html" class="btn-fill" style="white-space:nowrap;">Fill My Bracket →</a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-brand">The Final Eight</span>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="the-eight.html">The Eight</a>
+    <a href="bracket.html">Bracket</a>
+    <a href="ledger.html">Ledger</a>
+    <a href="about.html">About</a>
+  </div>
+  <span class="footer-copy">© 2026 The Final Eight</span>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// FLAGS
+// ═══════════════════════════════════════════════════════════
+const FLAGS={
+  Mexico:'🇲🇽','South Africa':'🇿🇦','Rep. of Korea':'🇰🇷','Czech Rep.':'🇨🇿',
+  Canada:'🇨🇦','Bosnia/Herzeg.':'🇧🇦',Qatar:'🇶🇦',Switzerland:'🇨🇭',
+  Brazil:'🇧🇷',Morocco:'🇲🇦',Haiti:'🇭🇹','Scotland':'🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+  USA:'🇺🇸',Paraguay:'🇵🇾',Australia:'🇦🇺',Turkey:'🇹🇷',
+  Germany:'🇩🇪','Ivory Coast':'🇨🇮',Ecuador:'🇪🇨','Curaçao':'🏳',
+  Netherlands:'🇳🇱',Japan:'🇯🇵',Sweden:'🇸🇪',Tunisia:'🇹🇳',
+  Belgium:'🇧🇪',Egypt:'🇪🇬','IR Iran':'🇮🇷','New Zealand':'🇳🇿',
+  Spain:'🇪🇸','Cape Verde':'🇨🇻','Saudi Arabia':'🇸🇦',Uruguay:'🇺🇾',
+  France:'🇫🇷',Senegal:'🇸🇳',Iraq:'🇮🇶',Norway:'🇳🇴',
+  Argentina:'🇦🇷',Algeria:'🇩🇿',Austria:'🇦🇹',Jordan:'🇯🇴',
+  Ghana:'🇬🇭',Panama:'🇵🇦',Portugal:'🇵🇹','DR Congo':'🇨🇩',
+  Uzbekistan:'🇺🇿',Colombia:'🇨🇴',England:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',Croatia:'🇭🇷',
+};
+const getFlag = n => FLAGS[n]||'🏳';
+
+const GROUPS = {
+  A:['Mexico','South Africa','Rep. of Korea','Czech Rep.'],
+  B:['Canada','Bosnia/Herzeg.','Qatar','Switzerland'],
+  C:['Brazil','Morocco','Haiti','Scotland'],
+  D:['USA','Paraguay','Australia','Turkey'],
+  E:['Germany','Ivory Coast','Ecuador','Curaçao'],
+  F:['Netherlands','Japan','Sweden','Tunisia'],
+  G:['Belgium','Egypt','IR Iran','New Zealand'],
+  H:['Spain','Cape Verde','Saudi Arabia','Uruguay'],
+  I:['France','Senegal','Iraq','Norway'],
+  J:['Argentina','Algeria','Austria','Jordan'],
+  K:['Portugal','DR Congo','Uzbekistan','Colombia'],
+  L:['England','Croatia','Ghana','Panama'],
+};
+
+// ═══════════════════════════════════════════════════════════
+// SAMPLE PREDICTIONS (demo data — shows what it looks like
+// when fans submit. Real data comes from bracket localStorage)
+// ═══════════════════════════════════════════════════════════
+const SAMPLE_PREDS = [
+  {fanName:'FootballOracle99', champion:'Brazil', runnerUp:'France', thirdPlace:'England', goldenBall:'Vinícius Júnior', supportingTeam:'Nigeria', date:'Jun 11, 2026'},
+  {fanName:'TacticsNerd', champion:'France', runnerUp:'Argentina', thirdPlace:'Germany', goldenBall:'Kylian Mbappé', supportingTeam:'France', date:'Jun 11, 2026'},
+  {fanName:'AfricaUnited', champion:'Morocco', runnerUp:'Senegal', thirdPlace:'France', goldenBall:'Achraf Hakimi', supportingTeam:'Morocco', date:'Jun 11, 2026'},
+  {fanName:'ThreeLions4Ever', champion:'England', runnerUp:'Spain', thirdPlace:'Brazil', goldenBall:'Bukayo Saka', supportingTeam:'England', date:'Jun 11, 2026'},
+  {fanName:'LaAlbiceleste', champion:'Argentina', runnerUp:'Brazil', thirdPlace:'France', goldenBall:'Lionel Messi', supportingTeam:'Argentina', date:'Jun 11, 2026'},
+  {fanName:'FinalEightFan', champion:'Spain', runnerUp:'Germany', thirdPlace:'Portugal', goldenBall:'Pedri', supportingTeam:'Spain', date:'Jun 11, 2026'},
+];
+
+// ═══════════════════════════════════════════════════════════
+// LOAD & AGGREGATE DATA — from Supabase + localStorage
+// ═══════════════════════════════════════════════════════════
+function getOwnPick() {
+  const saved = localStorage.getItem('tfe_wc2026_v2');
+  if(!saved) return null;
+  const p = JSON.parse(saved);
+  if(!p.champion) return null;
+  return {
+    fan_name: p.fanName || 'Anonymous',
+    champion: p.champion,
+    runner_up: p.runnerUp || '',
+    third_place: p.thirdPlace || '',
+    golden_ball: p.goldenBall || '',
+    supporting_team: p.supportingTeam || '',
+    submitted_at: new Date().toISOString(),
+    _isYours: true,
+  };
+}
+
+function normalizePred(row) {
+  return {
+    fanName:       row.fan_name        || 'Anonymous',
+    champion:      row.champion        || '',
+    runnerUp:      row.runner_up       || '',
+    thirdPlace:    row.third_place     || '',
+    goldenBall:    row.golden_ball     || '',
+    supportingTeam:row.supporting_team || '',
+    groupsData:   row.groups_data      || null,
+    date: row.submitted_at
+      ? new Date(row.submitted_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+      : '',
+    isYours: row._isYours || false,
+  };
+}
+
+async function loadPredictions() {
+  let rows = [];
+  try {
+    rows = await supaFetch(200);
+  } catch(e) {
+    console.warn('Supabase unavailable:', e);
+    rows = [];
+  }
+
+  // Own pick always shown at top
+  const own = getOwnPick();
+  const allRows = own ? [own, ...rows] : rows;
+  const preds = allRows.map(normalizePred);
+
+  // Only use sample data if there are ZERO real submissions AND no own pick
+  // Once even one real fan submits, samples are retired
+  const hasRealData = rows.length > 0;
+  if(!hasRealData && preds.length < 4) {
+    const extras = SAMPLE_PREDS.filter(s => !preds.find(p=>p.fanName===s.fanName));
+    preds.push(...extras);
+  }
+
+  return preds;
+}
+
+function aggregateChampions(preds) {
+  const counts = {};
+  preds.forEach(p => { if(p.champion) counts[p.champion]=(counts[p.champion]||0)+1; });
+  return Object.entries(counts)
+    .map(([team,count])=>({team,count,pct:Math.round(count/preds.length*100)}))
+    .sort((a,b)=>b.count-a.count);
+}
+
+function aggregateGroupQualifiers(preds) {
+  // For each group, count how often each team is picked in top 2
+  const results = {};
+  Object.entries(GROUPS).forEach(([letter, teams]) => {
+    results[letter] = {};
+    teams.forEach(t => results[letter][t] = 0);
+  });
+  preds.forEach(p => {
+    if(!p.groups) return;
+    Object.entries(p.groups).forEach(([letter, order]) => {
+      if(order[0]) results[letter][order[0]] = (results[letter][order[0]]||0)+1;
+      if(order[1]) results[letter][order[1]] = (results[letter][order[1]]||0)+1;
+    });
+  });
+  return results;
+}
+
+const QUALIFYING_ODDS = {"A": {"Mexico": 82, "South Africa": 28, "Rep. of Korea": 52, "Czech Rep.": 38}, "B": {"Canada": 78, "Bosnia/Herzeg.": 35, "Qatar": 32, "Switzerland": 55}, "C": {"Brazil": 85, "Morocco": 72, "Haiti": 12, "Scotland": 31}, "D": {"USA": 80, "Paraguay": 38, "Australia": 42, "Turkey": 40}, "E": {"Germany": 84, "Ivory Coast": 48, "Ecuador": 45, "Curaçao": 8}, "F": {"Netherlands": 82, "Japan": 58, "Sweden": 46, "Tunisia": 24}, "G": {"Belgium": 85, "Egypt": 38, "IR Iran": 35, "New Zealand": 18}, "H": {"Spain": 88, "Cape Verde": 18, "Saudi Arabia": 35, "Uruguay": 59}, "I": {"France": 86, "Senegal": 58, "Iraq": 12, "Norway": 44}, "J": {"Argentina": 90, "Algeria": 38, "Austria": 46, "Jordan": 10}, "K": {"Portugal": 88, "DR Congo": 22, "Uzbekistan": 18, "Colombia": 72}, "L": {"England": 85, "Croatia": 52, "Ghana": 35, "Panama": 22}};
+
+// ═══════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════
+function renderChampionGrid(preds) {
+  const agg = aggregateChampions(preds);
+  const grid = document.getElementById('champion-grid');
+  const noMsg = document.getElementById('no-preds-msg');
+
+  if(!agg.length) { grid.style.display='none'; noMsg.style.display='block'; return; }
+
+  // Stats
+  document.getElementById('stat-total').textContent = preds.length;
+  document.getElementById('stat-top').textContent = agg[0]?.team?.split(' ')[0]||'—';
+
+  // Find most surprising pick (lowest-ranked team with votes)
+  const upsets = agg.filter(a=>['Morocco','Senegal','Japan','Australia','Saudi Arabia','Ghana'].includes(a.team));
+  document.getElementById('stat-upset').textContent = upsets[0]?.team?.split(' ')[0]||'—';
+
+  const maxPct = agg[0]?.pct||1;
+  grid.innerHTML = agg.slice(0,10).map((item,i) => `
+    <div class="champ-card ${i===0?'leader':''}">
+      <span class="champ-rank ${i===0?'gold':''}">#${i+1}</span>
+      <span class="champ-flag">${getFlag(item.team)}</span>
+      <div class="champ-name">${item.team}</div>
+      <div class="champ-bar-wrap"><div class="champ-bar" style="width:${item.pct}%"></div></div>
+      <div class="champ-pct">${item.pct}%</div>
+      <div class="champ-votes">${item.count} pick${item.count!==1?'s':''}</div>
+    </div>`).join('');
+
+  tw(grid);
+}
+
+function renderGroupHeat(preds) {
+  const grid = document.getElementById('group-heat-grid');
+
+  // Aggregate fan group picks from preds that have groups_data
+  const fanQuals = {};
+  const predCount = preds.filter(p=>p.groupsData).length || 1;
+  preds.forEach(p => {
+    if(!p.groupsData) return;
+    Object.entries(p.groupsData).forEach(([letter, order]) => {
+      if(!fanQuals[letter]) fanQuals[letter] = {};
+      if(order[0]) fanQuals[letter][order[0]] = (fanQuals[letter][order[0]]||0)+1;
+      if(order[1]) fanQuals[letter][order[1]] = (fanQuals[letter][order[1]]||0)+1;
+    });
+  });
+
+  grid.innerHTML = Object.entries(GROUPS).map(([letter, teams]) => {
+    const oddsGroup = QUALIFYING_ODDS[letter] || {};
+    const fanGroup  = fanQuals[letter] || {};
+    const hasFanData = Object.keys(fanGroup).length > 0;
+
+    return `
+      <div class="group-heat-card">
+        <div class="ghc-name">Group ${letter}</div>
+        ${hasFanData ? `<div style="display:flex;gap:12px;margin-bottom:8px;font-size:8px;color:var(--gray-dim);">
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:3px;background:var(--orange);display:inline-block;border-radius:1px;"></span>Fans</span>
+          <span style="display:flex;align-items:center;gap:4px;"><span style="width:8px;height:3px;background:var(--gray-dim);display:inline-block;border-radius:1px;"></span>Odds</span>
+        </div>` : `<div style="font-size:8px;color:var(--gray-dim);margin-bottom:8px;">Pre-tournament odds</div>`}
+        ${teams.map(name => {
+          const oddsPct = oddsGroup[name] || 0;
+          const fanRaw  = fanGroup[name] || 0;
+          const fanPct  = hasFanData ? Math.round((fanRaw/predCount)*100) : null;
+          return `
+          <div class="ghc-row" style="flex-direction:column;align-items:stretch;gap:3px;padding:6px 0;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="ghc-flag">${getFlag(name)}</span>
+              <span class="ghc-team" style="flex:1;">${name}</span>
+              <span class="ghc-pct">${oddsPct}%</span>
+            </div>
+            ${hasFanData && fanPct !== null ? `
+            <div style="display:flex;align-items:center;gap:4px;padding-left:22px;">
+              <div style="flex:1;height:3px;background:var(--gray-dim);border-radius:2px;">
+                <div style="width:${fanPct}%;height:100%;background:var(--orange);border-radius:2px;"></div>
+              </div>
+              <span style="font-size:9px;color:var(--orange);width:28px;text-align:right;">${fanPct}%</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:4px;padding-left:22px;">
+              <div style="flex:1;height:3px;background:var(--gray-dim);border-radius:2px;">
+                <div style="width:${oddsPct}%;height:100%;background:var(--gray-dim);border-radius:2px;opacity:0.6;"></div>
+              </div>
+            </div>` : `
+            <div style="padding-left:22px;">
+              <div class="ghc-bar-wrap"><div class="ghc-bar" style="width:${oddsPct}%;background:var(--gray-dim);opacity:0.7;"></div></div>
+            </div>`}
+          </div>`;
+        }).join('')}
+      </div>`;
+  }).join('');
+  tw(grid);
+}
+
+function renderFeed(preds) {
+  const grid = document.getElementById('feed-grid');
+  grid.innerHTML = preds.slice(0,6).map(p => `
+    <div class="feed-card">
+      <div class="fc-header">
+        <span class="fc-fan">${p.isYours?'👤 ':''} ${p.fanName||'Anonymous'}</span>
+        <span class="fc-date">${p.date||''}</span>
+      </div>
+      ${p.supportingTeam?`<div class="fc-supporting">❤️ Rooting for ${getFlag(p.supportingTeam)} ${p.supportingTeam}</div>`:''}
+      <div class="fc-picks">
+        <div class="fc-pick">
+          <span class="fc-pick-label">🏆 Champion</span>
+          <span class="fc-pick-val">${getFlag(p.champion)} ${p.champion||'—'}</span>
+        </div>
+        ${p.runnerUp?`<div class="fc-pick">
+          <span class="fc-pick-label">🥈 Runner-Up</span>
+          <span class="fc-pick-val">${getFlag(p.runnerUp)} ${p.runnerUp}</span>
+        </div>`:''}
+        ${p.thirdPlace?`<div class="fc-pick">
+          <span class="fc-pick-label">🥉 3rd Place</span>
+          <span class="fc-pick-val">${getFlag(p.thirdPlace)} ${p.thirdPlace}</span>
+        </div>`:''}
+      </div>
+      ${p.goldenBall?`<div class="fc-gb">🏅 ${p.goldenBall}</div>`:''}
+      <a href="bracket.html" class="fc-cta">Make your own →</a>
+    </div>`).join('');
+  tw(grid);
+}
+
+
+// ── Supabase config ─────────────────────────────────────
+const SUPA_URL = 'https://rzfnegisgfquzczwfdek.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ6Zm5lZ2lzZ2ZxdXpjendmZGVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODExNjIwODcsImV4cCI6MjA5NjczODA4N30.GH9WQfdoxaIOiUu8fSvCfVtFWshFOIVaF8Z6SpenuPM';
+
+async function supaInsert(data) {
+  const r = await fetch(`${SUPA_URL}/rest/v1/predictions`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPA_KEY,
+      'Authorization': `Bearer ${SUPA_KEY}`,
+      'Prefer': 'return=representation'
+    },
+    body: JSON.stringify(data)
+  });
+  if(!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+async function supaFetch(limit=200) {
+  const r = await fetch(
+    `${SUPA_URL}/rest/v1/predictions?select=*&order=submitted_at.desc&limit=${limit}`,
+    { headers: { 'apikey': SUPA_KEY, 'Authorization': `Bearer ${SUPA_KEY}` } }
+  );
+  if(!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+// ────────────────────────────────────────────────────────
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+// Show loading state immediately
+document.getElementById('stat-total').textContent = '...';
+
+async function initFloor() {
+  const SAMPLE_NAMES = ['FootballOracle99','TacticsNerd','AfricaUnited','ThreeLions4Ever','LaAlbiceleste','FinalEightFan'];
+
+  // 1. Fetch raw rows from Supabase (real fan submissions only)
+  let rawRows = [];
+  try { rawRows = await supaFetch(200); } catch(e) { rawRows = []; }
+
+  // 2. Get own pick from localStorage
+  const own = getOwnPick();
+
+  // 3. Build preds: own + real rows
+  let preds = [];
+  if(own) preds.push(normalizePred(own));
+  preds.push(...rawRows.map(normalizePred));
+
+  // 4. Only pad with samples if NO real data at all
+  if(rawRows.length === 0 && !own) {
+    preds = SAMPLE_PREDS.slice();
+  }
+
+  renderChampionGrid(preds);
+  renderGroupHeat(preds);
+  renderFeed(preds);
+
+  // 5. Stats: real Supabase count only (not own pick, not samples)
+  document.getElementById('stat-total').textContent = rawRows.length > 0 ? rawRows.length : (own ? '1' : '0');
+
+  // 6. Top champion from real data
+  const realPreds = preds.filter(p => !SAMPLE_NAMES.includes(p.fanName));
+  if(realPreds.length > 0) {
+    const counts = {};
+    realPreds.forEach(p=>{ if(p.champion) counts[p.champion]=(counts[p.champion]||0)+1; });
+    const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+    const upsets = ['Morocco','Senegal','Japan','Australia','Saudi Arabia','Ghana','Iraq','Jordan'];
+    const topUpset = realPreds.map(p=>p.champion).find(t=>upsets.includes(t));
+    if(top) document.getElementById('stat-top').textContent = top[0].split(' ')[0];
+    if(topUpset) document.getElementById('stat-upset').textContent = topUpset.split(' ')[0];
+  }
+}
+
+initFloor();
+
+function tw(el){if(typeof twemoji!=='undefined')twemoji.parse(el||document.body,{folder:'svg',ext:'.svg'});}
+document.addEventListener('DOMContentLoaded',()=>tw(document.body));
+</script>
+</body>
+</html>
